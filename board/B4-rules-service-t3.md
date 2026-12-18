@@ -1,11 +1,11 @@
 ---
-id: B3-rules-service-t3
+id: B4-rules-service-t3
 lane: B
 title: Rules service + workspace page on a T3 Code agent backend (app/)
 status: doing
 human: fabijan
 agent: claude-code (claude-fable-5-2)
-branch: card/B3-rules-service-t3
+branch: card/B4-rules-service-t3
 paths: [app/, seed/, docs/14-implementation-spec.md, .gitignore]
 depends_on: []
 updated: 2026-12-18T16:38
