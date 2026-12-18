@@ -176,39 +176,50 @@ function EnvironmentMap({ team, me }: { team: ReadonlyArray<TeamMember>; me: str
   }
   return (
     <div className="flex flex-col gap-6 text-xs">
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col">
         <SectionTitle
           title="Environments"
           note={`${machines.size} ${machines.size === 1 ? "machine" : "machines"}`}
         />
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-border bg-card px-3 py-2.5">
-          <span className="font-medium">This device</span>
-          <RouteChip label={routeOfThisDevice()} />
+        <div className="mt-3 flex w-fit items-center gap-2 rounded-full border border-border bg-card py-2 pr-4 pl-3">
+          <DeviceIcon kind="browser" />
+          <span className="text-[13px] font-semibold">This device</span>
         </div>
         {[...machines.entries()].map(([machine, members]) => (
           <div key={machine} className="flex flex-col">
-            <div className="ml-5 h-3 w-0.5 bg-emerald-500/60" />
-            <div className="rounded-xl border border-border bg-card">
-              <div className="flex items-center gap-2 border-b border-border px-3 py-2.5">
-                <span
-                  className={`inline-block size-2 shrink-0 rounded-full ${machine === "Offline" ? "bg-zinc-500" : "bg-emerald-500"}`}
-                />
-                <span className="min-w-0 flex-1 truncate text-[13px] font-semibold">{machine}</span>
-                <span className="text-muted-foreground shrink-0 text-[11px]">
-                  {members.length} {members.length === 1 ? "bot" : "bots"}
+            {/* the route, drawn the way T3 Code draws it: a green line with the route's name on it */}
+            <div className="flex h-11 items-center gap-3 pl-[22px]">
+              <span className="h-full w-0.5 rounded-full bg-emerald-500" />
+              <RouteChip label={routeOfThisDevice()} />
+            </div>
+            <div className="rounded-2xl border border-border bg-card">
+              <div className="flex items-center gap-3 px-3 py-3">
+                <span className="relative flex size-9 shrink-0 items-center justify-center rounded-lg bg-zinc-500/15">
+                  <DeviceIcon kind="machine" />
+                  <span
+                    className={`absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full border-2 border-[var(--card)] ${machine === "Offline" ? "bg-zinc-500" : "bg-emerald-500"}`}
+                  />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[13px] leading-tight font-semibold">
+                    {machine}
+                  </span>
+                  <span className="text-muted-foreground block text-[11px] leading-snug">
+                    {members.length} {members.length === 1 ? "bot" : "bots"} running
+                  </span>
                 </span>
               </div>
-              <div className="flex flex-col gap-2.5 px-3 py-3">
+              <div className="flex flex-col gap-3 border-t border-border px-3 py-3">
                 {members.map((member) => (
-                  <div key={member.key} className="flex items-center gap-2.5">
-                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-zinc-700 text-[11px] font-semibold text-white">
+                  <div key={member.key} className="flex items-center gap-3">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-zinc-500/25 text-[11px] font-semibold">
                       {member.name.slice(0, 1)}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[13px] leading-tight font-medium">
                         {member.name}
                       </span>
-                      <span className="text-muted-foreground block truncate text-[11px] leading-tight">
+                      <span className="text-muted-foreground block truncate text-[11px] leading-snug">
                         {member.role}
                       </span>
                     </span>
@@ -229,23 +240,53 @@ function EnvironmentMap({ team, me }: { team: ReadonlyArray<TeamMember>; me: str
         <div className="flex flex-col gap-2">
           <SectionTitle title="Connected devices" note={String(devices.size)} />
           {[...devices.entries()].map(([label, device]) => (
-            <div
-              key={label}
-              className="flex items-center gap-2 rounded-xl border border-border px-3 py-2.5"
-            >
-              <span className="inline-block size-1.5 shrink-0 rounded-full bg-emerald-500" />
+            <div key={label} className="flex items-center gap-3 rounded-2xl border border-border px-3 py-2.5">
+              <span className="relative flex size-8 shrink-0 items-center justify-center rounded-lg bg-zinc-500/15">
+                <DeviceIcon kind="laptop" />
+                <span className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full border-2 border-[var(--background)] bg-emerald-500" />
+              </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[13px] leading-tight font-medium">{label}</span>
-                <span className="text-muted-foreground block truncate text-[11px] leading-tight">
-                  signed in to {device.reaches.join(", ")}
+                <span className="text-muted-foreground block truncate text-[11px] leading-snug">
+                  {device.via} · {device.reaches.join(", ")}
                 </span>
               </span>
-              <RouteChip label={device.via} />
             </div>
           ))}
         </div>
       ) : null}
     </div>
+  );
+}
+
+function DeviceIcon({ kind }: { kind: "browser" | "machine" | "laptop" }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="size-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {kind === "browser" ? (
+        <>
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M3 9h18M6.5 7h.01M9 7h.01" />
+        </>
+      ) : kind === "machine" ? (
+        <>
+          <rect x="3" y="7" width="18" height="10" rx="2.5" />
+          <path d="M7 12h.01" />
+        </>
+      ) : (
+        <>
+          <rect x="5" y="5" width="14" height="10" rx="1.5" />
+          <path d="M3 19h18" />
+        </>
+      )}
+    </svg>
   );
 }
 

@@ -54,7 +54,7 @@ def devices_of(home):
     for s in sessions:
         c = s.get("client") or {}
         label = c.get("label") or "browser"
-        if label in seen:
+        if label in seen or label == "demo recording":  # the recording browser is not a team device
             continue
         seen.add(label)
         ip = c.get("ipAddress") or ""
