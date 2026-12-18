@@ -8,7 +8,7 @@ agent: claude-code
 branch: null
 paths: [board/B3-t3-shell.md, "~/Projects/t3-brokerage (separate checkout, not in this repo)"]
 depends_on: [contracts, E1-seed-vault]
-updated: 2026-12-18T16:34
+updated: 2026-12-18T16:39
 ---
 Josip's decision: use T3 Code (MIT, github.com/pingdotgg/t3code) as the app base for its backend (agent sessions,
 threads, live event stream, approvals) and add our gen UI on top: people/tasks instead of coding threads,
@@ -25,3 +25,4 @@ approval_decided as human:<name>.
 
 ## Log
 - 16:34 created and claimed by josip / claude-code; shallow clone + Node 26 / pnpm 12 install running
+- 16:39 T3 Code runs locally from the fork (Node 26, pnpm 12, vp). Added /api/brokerage/state + /api/brokerage/action (auth required, decisions recorded as the clicking human) and a /brokerage gen-UI page (Needs you, tasks, live feed, specs, tools). Overlaps B4 (fabijan, 16:35): proposing B3 = reshaped T3 front end, B4 = rules service
