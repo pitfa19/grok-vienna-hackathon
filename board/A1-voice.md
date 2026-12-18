@@ -8,7 +8,7 @@ agent: claude-code
 branch: card/A1-voice
 paths: [voice/, .env.example]
 depends_on: [contracts]
-updated: 2026-12-18T15:56
+updated: 2026-12-18T16:03
 ---
 Box 1. Josip's agent.py, retargeted to the brokerage vault.
 
@@ -21,3 +21,4 @@ Saying 'give the Split enquiry to Ana' creates tasks/<id>.md; a new pending appr
 - 15:50 created (proposed)
 - 15:53 claimed by frane / claude-code; building standalone Percept-1 voice demo first
 - 15:56 LiveKit Cloud project (EU/Frankfurt) set up; worker registers. Run: cd voice && uv run agent.py dev, then talk in the LiveKit Agent Console. Needs LIVEKIT_* in .env (ask frane).
+- 16:03 verified live: voice -> assign_enquiry wrote tasks/enq-160247-*.md + 2 events; team_status answered correctly
