@@ -1,89 +1,253 @@
 // anpit intelligence: the slim rail that replaces T3 Code's thread sidebar.
 // One instance is one person's bot, so there is no thread list. The rail shows the team instead:
-// every person, and the machine their bot runs on, read live from each instance's T3 environment.
+// every person, the machine their bot runs on, and the devices connected to it. The admin also gets
+// the specs canvas, and everyone gets voice (Mazed Percept-1) in place of dictation.
 import { useEffect, useState } from "react";
 
 import { useVisibleThreadShells } from "../state/entities";
+
+interface Device {
+  readonly label: string;
+  readonly via: string;
+}
 
 interface TeamMember {
   readonly key: string;
   readonly name: string;
   readonly role: string;
-  readonly port: number;
-}
-
-interface TeamStatus {
   readonly machine: string | null;
   readonly online: boolean;
+  readonly devices: ReadonlyArray<Device>;
 }
 
-const POLL_MS = 10_000;
+interface Spec {
+  readonly id: string;
+  readonly title: string;
+  readonly body: string;
+  readonly written: string;
+}
 
-function useTeam(): ReadonlyArray<TeamMember & TeamStatus> {
-  const [team, setTeam] = useState<ReadonlyArray<TeamMember>>([]);
-  const [status, setStatus] = useState<Record<string, TeamStatus>>({});
+const ADMIN = "ivan";
+const POLL_MS = 5_000;
 
+/** The side service (anpit/api.py) answers on port 4100 of the machine that serves this page. */
+function api(path: string): string {
+  return `${window.location.protocol}//${window.location.hostname}:4100/${path}`;
+}
+
+function usePolled<T>(path: string, enabled: boolean, initial: T): T {
+  const [value, setValue] = useState<T>(initial);
   useEffect(() => {
+    if (!enabled) return;
     let cancelled = false;
-    void fetch("/anpit-team.json")
-      .then((response) => response.json())
-      .then((members: ReadonlyArray<TeamMember>) => {
-        if (!cancelled) setTeam(members);
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
+    const load = () => {
+      void fetch(api(path))
+        .then((response) => response.json())
+        .then((next: T) => {
+          if (!cancelled) setValue(next);
+        })
+        .catch(() => undefined);
     };
-  }, []);
-
-  useEffect(() => {
-    if (team.length === 0) return;
-    let cancelled = false;
-    const probe = () => {
-      for (const member of team) {
-        // Each instance answers for itself, so a bot that moves to another machine shows that machine.
-        const url = `${window.location.protocol}//${window.location.hostname}:${member.port}/.well-known/t3/environment`;
-        void fetch(url)
-          .then((response) => response.json())
-          .then((environment: { readonly label?: string }) => ({
-            machine: environment.label ?? null,
-            online: true,
-          }))
-          .catch(() => ({ machine: null, online: false }))
-          .then((next) => {
-            if (!cancelled) setStatus((current) => ({ ...current, [member.key]: next }));
-          });
-      }
-    };
-    probe();
-    const timer = window.setInterval(probe, POLL_MS);
+    load();
+    const timer = window.setInterval(load, POLL_MS);
     return () => {
       cancelled = true;
       window.clearInterval(timer);
     };
-  }, [team]);
+  }, [path, enabled]);
+  return value;
+}
 
-  return team.map((member) => ({
-    ...member,
-    ...(status[member.key] ?? { machine: null, online: false }),
-  }));
+function SpecsCanvas({ specs, onClose }: { specs: ReadonlyArray<Spec>; onClose: () => void }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const [auditing, setAuditing] = useState(false);
+  const runAudit = () => {
+    setAuditing(true);
+    void fetch(api("audit"), { method: "POST" }).finally(() => {
+      window.setTimeout(() => setAuditing(false), 45_000);
+    });
+  };
+  return (
+    <div className="fixed inset-y-0 right-0 z-50 flex w-[min(560px,100vw)] flex-col border-l border-border bg-background shadow-2xl">
+      <div className="flex items-center gap-3 border-b border-border px-5 py-4">
+        <div className="flex-1">
+          <div className="text-base font-semibold">Specs canvas</div>
+          <div className="text-muted-foreground text-xs">
+            What the audit found in the team's work. Only the admin sees this.
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={runAudit}
+          disabled={auditing}
+          className="rounded-full bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-60"
+        >
+          {auditing ? "Audit running…" : "Run audit"}
+        </button>
+        <button
+          type="button"
+          onClick={onClose}
+          className="text-muted-foreground rounded-full border border-border px-3 py-1.5 text-xs"
+        >
+          Close
+        </button>
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-5">
+        {specs.length === 0 ? (
+          <div className="text-muted-foreground text-sm">No specs yet. Run an audit.</div>
+        ) : null}
+        {specs.map((spec) => (
+          <div key={spec.id} className="rounded-xl border border-border bg-card p-4">
+            <button
+              type="button"
+              className="flex w-full items-start gap-3 text-left"
+              onClick={() => setOpen(open === spec.id ? null : spec.id)}
+            >
+              <span className="mt-1.5 inline-block size-2 shrink-0 rounded-full bg-amber-400" />
+              <span className="flex-1">
+                <span className="block text-sm font-medium">{spec.title}</span>
+                <span className="text-muted-foreground block text-xs">
+                  proposed · written {spec.written}
+                </span>
+              </span>
+              <span className="text-muted-foreground text-xs">
+                {open === spec.id ? "Hide" : "Open"}
+              </span>
+            </button>
+            {open === spec.id ? (
+              <pre className="text-muted-foreground mt-3 font-sans text-[13px] leading-relaxed whitespace-pre-wrap">
+                {spec.body}
+              </pre>
+            ) : null}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+interface TodoItem {
+  readonly done: boolean;
+  readonly text: string;
+  readonly from: string;
+}
+
+/** Right side panel: the person's to-do list. A task a colleague delegates appears here by itself. */
+function TodoPanel({ items }: { items: ReadonlyArray<TodoItem> }) {
+  const [open, setOpen] = useState(true);
+  useEffect(() => {
+    document.body.classList.toggle("anpit-todo-open", open);
+    return () => document.body.classList.remove("anpit-todo-open");
+  }, [open]);
+  const openCount = items.filter((item) => !item.done).length;
+  if (!open) {
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="fixed top-3 right-4 z-40 rounded-full border border-border bg-card px-3 py-1.5 text-xs"
+      >
+        To-do · {openCount}
+      </button>
+    );
+  }
+  return (
+    <div className="fixed inset-y-0 right-0 z-40 flex w-[300px] flex-col border-l border-border bg-background">
+      <div className="flex items-center justify-between px-4 pt-4 pb-3">
+        <div className="text-sm font-semibold">
+          To-do <span className="text-muted-foreground font-normal">· {openCount} open</span>
+        </div>
+        <button type="button" onClick={() => setOpen(false)} className="text-muted-foreground text-xs">
+          hide
+        </button>
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 pb-24">
+        {items.length === 0 ? (
+          <div className="text-muted-foreground px-1 text-xs">
+            Nothing yet. Tasks from colleagues appear here.
+          </div>
+        ) : null}
+        {items.map((item, index) => (
+          <div
+            // oxlint-disable-next-line react/no-array-index-key -- todo lines have no id of their own
+            key={index}
+            className={`rounded-lg border border-border p-3 text-xs leading-relaxed ${item.done ? "opacity-50" : "bg-card"}`}
+          >
+            <div className="flex items-start gap-2">
+              <span
+                className={`mt-0.5 inline-flex size-3.5 shrink-0 items-center justify-center rounded border ${item.done ? "border-emerald-500 bg-emerald-500 text-black" : "border-zinc-500"}`}
+              >
+                {item.done ? "✓" : ""}
+              </span>
+              <span className={item.done ? "line-through" : ""}>
+                {item.text.length > 220 ? `${item.text.slice(0, 220)}…` : item.text}
+              </span>
+            </div>
+            {item.from ? (
+              <div className="mt-1.5 pl-5 text-[11px] text-amber-300">from {item.from}</div>
+            ) : null}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function VoiceCall({ person, onClose }: { person: string; onClose: () => void }) {
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.data === "anpit-voice-end") onClose();
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [onClose]);
+  return (
+    <div className="fixed right-6 bottom-36 z-50 h-80 w-72 overflow-hidden rounded-2xl border border-border shadow-2xl">
+      <iframe
+        title="Voice"
+        src={api(`voice?person=${person}`)}
+        allow="microphone; autoplay"
+        className="size-full border-0"
+      />
+      <button
+        type="button"
+        onClick={onClose}
+        className="absolute top-2 right-3 text-xs text-zinc-400"
+      >
+        close
+      </button>
+    </div>
+  );
 }
 
 export function AnpitRail() {
   const threads = useVisibleThreadShells();
   const me = (threads[0]?.title ?? "").replace(/'s bot.*$/i, "").toLowerCase();
-  const team = useTeam();
+  const isAdmin = me === ADMIN;
+  const team = usePolled<ReadonlyArray<TeamMember>>("team", true, []);
+  const specs = usePolled<ReadonlyArray<Spec>>("specs", isAdmin, []);
+  const todo = usePolled<ReadonlyArray<TodoItem>>(`todo?person=${me}`, me !== "", []);
+  const [canvasOpen, setCanvasOpen] = useState(false);
+  const [voiceOpen, setVoiceOpen] = useState(false);
+  const machines = new Set(team.filter((member) => member.online).map((member) => member.machine));
+  const deviceCount = team.reduce((count, member) => count + member.devices.length, 0);
+
   return (
-    <div className="anpit-rail flex h-full min-h-0 flex-col gap-6 px-4 pt-12 pb-4 text-sm">
+    <div className="anpit-rail flex h-full min-h-0 flex-col gap-5 overflow-y-auto px-4 pt-12 pb-4 text-sm">
       <div className="flex items-center gap-3">
         <img src="/anpit-logo.png" alt="anpit" className="size-9 rounded-lg" />
         <div className="text-base leading-tight font-semibold tracking-tight">
           anpit intelligence
         </div>
       </div>
+
       <div className="flex flex-col gap-2">
-        <div className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
-          Team
+        <div className="text-muted-foreground flex items-baseline justify-between text-[11px] font-semibold tracking-wider uppercase">
+          <span>Team</span>
+          <span className="font-normal tracking-normal normal-case">
+            {machines.size} {machines.size === 1 ? "machine" : "machines"} · {deviceCount}{" "}
+            {deviceCount === 1 ? "device" : "devices"}
+          </span>
         </div>
         {team.map((member) => {
           const isMe = member.key === me;
@@ -101,12 +265,52 @@ export function AnpitRail() {
               </div>
               <div className="text-muted-foreground mt-1 text-xs">{member.role}</div>
               <div className="text-muted-foreground text-xs">
-                {member.online ? (member.machine ?? "online") : "offline"}
+                {member.online ? `runs on ${member.machine ?? "this machine"}` : "offline"}
               </div>
+              {member.devices.map((device) => (
+                <div key={device.label} className="mt-1 flex items-center gap-1.5 text-xs">
+                  <span className="inline-block size-1.5 rounded-full bg-sky-400" />
+                  <span>{device.label}</span>
+                  <span className="text-muted-foreground">· {device.via}</span>
+                </div>
+              ))}
             </div>
           );
         })}
       </div>
+
+      {isAdmin ? (
+        <button
+          type="button"
+          onClick={() => setCanvasOpen(true)}
+          className="flex items-center justify-between rounded-lg border border-border bg-card p-3 text-left"
+        >
+          <span>
+            <span className="block font-medium">Specs canvas</span>
+            <span className="text-muted-foreground block text-xs">admin only</span>
+          </span>
+          <span className="rounded-full bg-amber-400/15 px-2 py-0.5 text-xs text-amber-300">
+            {specs.length}
+          </span>
+        </button>
+      ) : null}
+
+      {me ? (
+        <button
+          type="button"
+          onClick={() => setVoiceOpen((open) => !open)}
+          aria-label="Talk to your bot"
+          className={`fixed right-6 bottom-24 z-50 flex size-12 items-center justify-center rounded-full text-white shadow-xl ${voiceOpen ? "bg-red-600" : "bg-emerald-600"}`}
+        >
+          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
+            <rect x="9" y="3" width="6" height="11" rx="3" />
+            <path d="M5 11a7 7 0 0 0 14 0M12 18v3" strokeLinecap="round" />
+          </svg>
+        </button>
+      ) : null}
+      {me ? <TodoPanel items={todo} /> : null}
+      {voiceOpen ? <VoiceCall person={me} onClose={() => setVoiceOpen(false)} /> : null}
+      {canvasOpen ? <SpecsCanvas specs={specs} onClose={() => setCanvasOpen(false)} /> : null}
     </div>
   );
 }

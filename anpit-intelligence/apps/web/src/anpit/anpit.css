@@ -15,3 +15,10 @@ nav[aria-label="Thread breadcrumb"] li[aria-hidden] { display: none !important; 
 
 /* composer: no model picker; the engine is set per instance by the admin */
 [data-chat-provider-model-picker="true"] { display: none !important; }
+
+/* voice is Mazed Percept-1 (the round button), so T3 Code's dictation button is hidden */
+button[aria-label="Start voice input"] { display: none !important; }
+
+/* the to-do panel sits on the right, so the chat makes room for it */
+body.anpit-todo-open main[role="main"] { padding-right: 300px; }
+body.anpit-todo-open button[aria-label="Talk to your bot"] { right: 324px; }

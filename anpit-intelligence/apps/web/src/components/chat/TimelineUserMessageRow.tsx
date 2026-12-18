@@ -91,6 +91,7 @@ import {
 import { chatMarkdownClipboardPayload } from "@t3tools/shared/markdownClipboard";
 import type { ChatMarkdownContextReference } from "../ChatMarkdown";
 import { cn } from "~/lib/utils";
+import { BotMessageCard, parseBotMessage } from "~/anpit/taskCard";
 import { markdownProseDirection, textDirection } from "~/textDirection";
 import { useMediaQuery } from "~/hooks/useMediaQuery";
 import { formatChatTimestampTooltip, formatDayAwareTimestamp } from "../../timestampFormat";
@@ -1133,6 +1134,21 @@ function UserTimelineRow({
         {messageActions}
       </div>
     ) : null;
+  const botMessage = folded ? parseBotMessage(composerFileLinksToPlainText(plainText)) : null;
+  if (botMessage !== null) {
+    return (
+      <div
+        className="group @container flex flex-col items-end gap-1"
+        data-user-message-attribution="agent"
+      >
+        <MessageAuthorHeading>{botMessage.label}</MessageAuthorHeading>
+        <BotMessageCard message={botMessage} />
+        <div className={cn("flex w-full max-w-[80%] justify-end pe-1", ACTIONS_REVEAL_CLASS_NAME)}>
+          {messageActions}
+        </div>
+      </div>
+    );
+  }
   return (
     <div
       className="group @container flex flex-col items-end gap-1"
