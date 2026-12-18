@@ -40,6 +40,12 @@ A director hands a buyer enquiry to an estate agent. Nobody opens a terminal, an
 
 ![Loop from daily work to new tools](images/tool-loop.png)
 
+## Where this sits in the market
+
+![Market overview on the loop](images/market-overview.png)
+
+Companies placed on the same loop, grouped by the part they cover. The least crowded part is the feedback loop from tools back to daily work, which is where this project sits. More in [Market and invitation](docs/03-market-and-invitation.md). Editable source: [`images/market-overview.excalidraw`](images/market-overview.excalidraw).
+
 ## What is in this repo
 
 | Path | What it is |
