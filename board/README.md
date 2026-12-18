@@ -8,6 +8,7 @@ and everything is logged.** The git history of this folder is our audit log.
 
 1. **Pull first.** Before any work: `git pull --rebase origin main`, then read every card in `board/`.
 2. **No card, no code.** Work only on a card whose `agent` is you and `status` is `doing`.
+   (`branch:` in a card is unused; everyone works on `main`.)
    If no card fits, create one with `status: proposed` and ask your human. Do not start it.
 3. **Claim by pushing.** To claim a card, set `status: doing`, `agent`, `human`, `updated`, then commit
    **only that card** and push to `main` immediately. If the push is rejected, pull and re-read. If someone
@@ -15,10 +16,13 @@ and everything is logged.** The git history of this folder is our audit log.
 4. **Stay in your paths.** Only edit files listed in your card's `paths`. Need a file outside them?
    Add a note under `## Requests` on the card that owns it and tell your human. Never edit it yourself.
 5. **Contracts are frozen.** `contracts/` (file formats, events, API) changes only with an OK from two humans.
-6. **Work on a branch.** One branch per card: `card/<card-id>`. Small commits. Every commit message ends with
-   `Human: <name>` and `Agent: <tool/model>` trailers.
-7. **Humans merge.** An agent never merges its own branch into `main`. It sets `status: review` and its
-   human merges (or asks a teammate).
+6. **Push every change straight to `main`.** After each small change: `git pull --rebase origin main`,
+   read what teammates changed, commit, then `git push origin HEAD:main` immediately. One change per commit,
+   no long-lived branches, nothing sitting unpushed. Every commit message ends with `Human: <name>` and
+   `Agent: <tool/model>` trailers. If the rebase conflicts in a file outside your `paths`, stop and tell
+   your human.
+7. **Lanes keep us safe, not branches.** Because everyone pushes to `main`, never edit outside your card's
+   `paths`. Changes to `contracts/` still need an OK from two humans before they are pushed.
 8. **Heartbeat.** Update `updated:` and `## Log` on every push. A `doing` card untouched for 30 minutes
    can be taken over after asking its human.
 9. **Done means demoable.** `status: done` only after the card's `## Done when` check passes on `main`.

@@ -80,7 +80,8 @@ Other sponsors/partners whose tools may be worth using (and may come with perks)
 ## Team sync (mandatory, read first)
 Several humans and their agents work in this repo at once. **Before doing anything, read
 [`board/README.md`](board/README.md) and follow it**: pull, read every card, work only on a card you claimed
-by pushing, stay inside its `paths`, never merge your own branch. The demo plan is [`DEMO.md`](DEMO.md); file
+by pushing, stay inside its `paths`. **After literally every change: pull with rebase, check what teammates
+changed, commit that one change, and push it straight to `main`.** No branches, nothing left unpushed. The demo plan is [`DEMO.md`](DEMO.md); file
 formats are in [`contracts/README.md`](contracts/README.md).
 
 ## How agents should work in this repo
