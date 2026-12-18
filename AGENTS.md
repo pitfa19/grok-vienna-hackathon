@@ -22,7 +22,7 @@
 - 19:30–20:30 Winners announced and demos
 - 20:30–21:00 Networking
 
-That leaves **6 hours of build time**. Aim for a working demo by about 17:00 and use the last hour to polish and prepare the demo.
+That leaves **6 hours of build time**.
 
 ## Prize tracks (≈ €4,000 cash + €500 credits)
 1. **1st place overall (SpaceXSI): €1,500.** Best overall **AI agent**.

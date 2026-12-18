@@ -19,14 +19,8 @@ approving each step.
 
 Closing line: invitation to Imploa (Fabijan's doc 10).
 
-## Minimum to demo (build order, each step demoable)
+## Build
 
-1. `contracts/` + seeded `vault/brokerage/` (E + B) by **16:10**
-2. Dashboard: live feed + approvals + specs + tools views (B) by **16:40**
-3. Audit agent: log → spec / spec delta (D) by **16:40**
-4. Factory: approved spec → Grok Build headless → eval → branch (C) by **16:50**. Fallback: Grok tool loop writes `tool.py` directly.
-5. Tool runner + exception → spec delta (D) by **16:50**
-6. ~~Voice front door (A)~~ dropped. The dashboard (B2) assigns tasks and takes approvals.
-7. **17:00 feature freeze.** Pre-run once, record video by 17:30, README + public repo by 17:45, submit by 17:50.
-
-Steps 1–2 of the story may be pre-seeded events if time runs short. Steps 3–6 must be live.
+Fabijan is the only one writing code. Frane, Lovro and Josip work on the demo, the video and the submission.
+The build plan is the open GitHub issue labelled `spec`. No internal cut-offs or freezes apply any more.
+The only fixed time is the organisers' deadline: submit before **18:00**.
