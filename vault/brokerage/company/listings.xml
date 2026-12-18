@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic listing feed. Dated read-only copy; do not edit. -->
+<listings exported="2026-12-18T07:00:00" source="feed-export" currency="EUR">
+  <listing id="L-101" agent="ana" status="available">
+    <city>Split</city><district>Meje</district><type>apartment</type>
+    <bedrooms>2</bedrooms><area_m2>68</area_m2><floor>3</floor>
+    <price>245000</price><sea_view>true</sea_view><parking>false</parking>
+    <features>balcony, renovated 2023, lift</features>
+  </listing>
+  <listing id="L-102" agent="marko" status="available">
+    <city>Split</city><district>Žnjan</district><type>apartment</type>
+    <bedrooms>2</bedrooms><area_m2>74</area_m2><floor>2</floor>
+    <price>255000</price><sea_view>true</sea_view><parking>true</parking>
+    <features>terrace, new build 2022, storage room</features>
+  </listing>
+  <listing id="L-103" agent="ivana" status="available">
+    <city>Split</city><district>Bačvice</district><type>apartment</type>
+    <bedrooms>2</bedrooms><area_m2>71</area_m2><floor>4</floor>
+    <price>270000</price><sea_view>true</sea_view><parking>false</parking>
+    <features>walk to beach, air conditioning</features>
+  </listing>
+  <listing id="L-104" agent="ana" status="sold">
+    <city>Split</city><district>Varoš</district><type>apartment</type>
+    <bedrooms>2</bedrooms><area_m2>60</area_m2><floor>1</floor>
+    <price>238000</price><sea_view>false</sea_view><parking>false</parking>
+    <features>old town stone building</features>
+  </listing>
+  <listing id="L-105" agent="ivana" status="unknown">
+    <city>Split</city><district>Firule</district><type>apartment</type>
+    <bedrooms>3</bedrooms><area_m2>82</area_m2><floor>2</floor>
+    <price>249000</price><sea_view>true</sea_view><parking>true</parking>
+    <features>near hospital, two bathrooms</features>
+  </listing>
+  <listing id="L-106" agent="marko" status="available">
+    <city>Trogir</city><district>Čiovo</district><type>apartment</type>
+    <bedrooms>2</bedrooms><area_m2>66</area_m2><floor>1</floor>
+    <price>230000</price><sea_view>true</sea_view><parking>true</parking>
+    <features>garden, 50 m to sea</features>
+  </listing>
+  <listing id="L-107" agent="marko" status="available">
+    <city>Kaštela</city><district>Kaštel Lukšić</district><type>house</type>
+    <bedrooms>4</bedrooms><area_m2>140</area_m2><floor>0</floor>
+    <price></price><price_note>price on request</price_note>
+    <sea_view>true</sea_view><parking>true</parking>
+    <features>stone house, renovated, courtyard</features>
+  </listing>
+  <listing id="L-108" agent="ana" status="available">
+    <city>Makarska</city><district>Centar</district><type>apartment</type>
+    <bedrooms>1</bedrooms><area_m2>45</area_m2><floor>2</floor>
+    <price>185000</price><sea_view>true</sea_view><parking>false</parking>
+    <features>promenade, rental licence</features>
+  </listing>
+</listings>
