@@ -1,6 +1,8 @@
 # 01 Overview
 
-[Working Title] is a framework for companies where people and AI agents do work together. It covers the technical side (agents, logs, specs, tools), the social side (who talks to whom, who gets told what) and the business side (who builds and maintains the software). All three come back to one question: who is responsible for work when humans use AI agents inside a company?
+[Working Title] is a framework built around a closed loop. Employees of a small business do their daily work with their own bots. Those sessions are logged, and an audit turns what it finds there into specs for the next deterministic tools that an outside software partner should build. The partner builds the tools, they go back into the employees' daily work, and the loop starts again.
+
+It is a framework for companies where people and AI agents do work together. It covers the technical side (agents, logs, specs, tools), the social side (who talks to whom, who gets told what) and the business side (who builds and maintains the software). All three come back to one question: who is responsible for work when humans use AI agents inside a company?
 
 ## Who it is for
 
@@ -18,7 +20,7 @@ Sessions are logged. An audit reads the logs, not necessarily as they happen, an
 
 ## Why we wrote it this way
 
-Plenty of products already help developers run coding agents, and that part of the market is crowded. Fewer products help a director of a small business hand out work to staff who each have an agent, and fewer still close the loop from daily work back to new tools. Today that loop usually runs through a person: a consultant or a forward deployed engineer watches how a client works and writes the requirements by hand. We think agents can do a good part of that observation, as long as a human still decides what gets built and a software company still builds it.
+Plenty of products already help developers run coding agents, and that part of the market is crowded. Giving every employee a personal agent is also getting crowded, mostly in enterprise products, several of them built around Slack: RetoolOS launched a beta with "a personal agent for every employee" on 15 December 2026 ([Retool](https://retool.com/blog/introducing-retoolos)), YC released qm as a multiplayer agent harness for teams in Slack and on the web ([GitHub](https://github.com/yc-software/qm)), OneCLI gives every employee a sandboxed personal agent ([Launch HN](https://news.ycombinator.com/item?id=49363710)), and Block's Buzz is a workspace where humans and agents share rooms ([Block](https://block.xyz/inside/introducing-buzz-where-humans-and-agents-work-together)). What we have not found is a product that closes the loop from the bot sessions of non tech employees to specs for an outside software partner. Today that loop usually runs through a person: a consultant or a forward deployed engineer watches how a client works and writes the requirements by hand. We think agents can do a good part of that observation, as long as a human still decides what gets built and a software company still builds it.
 
 ## Status
 

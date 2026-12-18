@@ -1,6 +1,18 @@
 # 06 Session audit to specs
 
-Every session between a human and their bot is logged. An audit reads those logs and looks for places where the work keeps going wrong: steps people repeat by hand, tasks that sit blocked, workarounds that come back again and again, and tools that are missing. Each finding can become a spec for a tool that would fix it.
+Every session between a human and their bot is logged. An audit reads those logs and looks for places where the work keeps going wrong: steps people repeat by hand, tasks that sit blocked, workarounds that come back again and again, and tools that are missing. Each finding can become a spec for a tool that would fix it. Those specs describe the next deterministic tools the outside software partner should build, which is how daily work in the bots closes the loop back to new tools.
+
+## Compared with task mining tools
+
+Some enterprise tools already turn observed work into specs for automation. Worktrace AI observes screens and maps processes, and says each opportunity becomes an agent specification ([Worktrace](https://www.worktrace.ai/platform)). Voxera has AI interview employees, with screen sharing, and produces an agent specification ([Voxera](https://voxera.us/)). Infrastruct sends observer agents to shadow employees and promises an automation roadmap in 14 days ([Infrastruct](https://www.infrastructs.com/)).
+
+Our audit does not record screens, interview anyone or shadow employees. It reads the bot sessions employees already use for their work, and it looks for broken processes and for repeated ad hoc agent runs that should be turned into deterministic tools. Nothing extra is captured about the employee, and the findings are about the process.
+
+## Why turn repeated agent runs into tools
+
+Research on production agents gives a cost and reliability case for this. Progressive Crystallization (Arun Malik, Microsoft, July 2026) moves repeatedly validated agent behaviour into deterministic workflows. In a production system handling cloud networking incidents, the deterministic share rose from 0% to 45% over eight months, and the agent cost per incident fell by more than 70% ([arXiv:2607.07052](https://arxiv.org/abs/2607.07052)). FlashScript (USC and Microsoft, October 2026) compiles a successful agent run into a program. On 120 analytics tasks the compiled programs were correct and made the same tool calls on every run, while using about 70 times fewer input tokens than a skill guided agent whose runs varied ([arXiv:2610.33876](https://arxiv.org/abs/2610.33876)).
+
+Both papers work on agent traces inside technical systems. Our proposal is to use the same idea on the sessions of non tech employees and hand the resulting specs to an outside software partner.
 
 ## The audit can run later
 
