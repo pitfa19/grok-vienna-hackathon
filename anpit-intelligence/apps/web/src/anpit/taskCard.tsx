@@ -21,20 +21,20 @@ const KIND_NAMES: Record<BotMessageKind, string> = {
 
 const KIND_CLASS_NAMES: Record<BotMessageKind, { card: string; label: string }> = {
   task: {
-    card: "border-amber-500/40 bg-amber-500/8",
-    label: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
+    card: "border-zinc-500/40 bg-zinc-500/8",
+    label: "bg-zinc-500/15 text-zinc-700 dark:text-zinc-300",
   },
   question: {
-    card: "border-sky-500/40 bg-sky-500/8",
-    label: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
+    card: "border-zinc-500/40 bg-zinc-500/8",
+    label: "bg-zinc-500/15 text-zinc-700 dark:text-zinc-300",
   },
   answer: {
-    card: "border-sky-500/40 bg-sky-500/8",
-    label: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
+    card: "border-zinc-500/40 bg-zinc-500/8",
+    label: "bg-zinc-500/15 text-zinc-700 dark:text-zinc-300",
   },
   done: {
-    card: "border-emerald-500/40 bg-emerald-500/8",
-    label: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+    card: "border-zinc-500/40 bg-zinc-500/8",
+    label: "bg-zinc-500/15 text-zinc-700 dark:text-zinc-300",
   },
 };
 

@@ -40,3 +40,12 @@ body.anpit-todo-open [data-slot="sidebar-wrapper"] { padding-right: 300px !impor
   from { max-width: 0; opacity: 0; letter-spacing: -0.2em; }
   to { max-width: 9em; opacity: 1; letter-spacing: inherit; }
 }
+
+/* look: white on near-black, monospace, a fine dot texture. No colour accents. */
+.anpit-rail, .anpit-rail * { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.anpit-rail {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 7px 7px;
+}
+.anpit-rail .rounded-xl, .anpit-rail .rounded-2xl, .anpit-rail .rounded-full, .anpit-rail .rounded-lg { border-radius: 4px; }
+.anpit-rail .bg-card { background: rgba(10, 10, 11, 0.92); }

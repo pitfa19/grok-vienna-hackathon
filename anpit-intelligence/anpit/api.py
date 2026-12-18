@@ -127,40 +127,61 @@ def voice_token(person: str):
 
 VOICE_PAGE = """<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
- html,body{margin:0;height:100%;background:#0b0b0c;color:#f4f4f5;font:14px -apple-system,Inter,sans-serif}
- .box{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:0 24px}
- .orb{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6ee7b7,#059669);transition:transform .08s;box-shadow:0 0 40px #05966955}
- .orb.idle{background:radial-gradient(circle at 35% 30%,#a1a1aa,#3f3f46);box-shadow:none}
- #s{color:#a1a1aa} button{background:#27272a;color:#f4f4f5;border:1px solid #3f3f46;border-radius:999px;padding:8px 18px;font:inherit;cursor:pointer}
- small{color:#71717a}
+ html,body{margin:0;height:100%;background:#0a0a0b;color:#e7e7e7;font:11px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+ .box{height:100%;display:flex;flex-direction:column}
+ pre{flex:1;margin:0;padding:10px 0 0;overflow:hidden;text-align:center;font:9px/9px ui-monospace,Menlo,monospace;letter-spacing:1px;color:#f2f2f2;white-space:pre}
+ .bar{border-top:1px solid #2a2a2c;padding:9px 10px;display:flex;align-items:center;gap:8px}
+ .who{flex:1;min-width:0}
+ #who{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #s{display:block;margin-top:4px;color:#8a8a8d;font-size:10px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ button{background:#f2f2f2;color:#0a0a0b;border:0;border-radius:2px;padding:7px 10px;font:inherit;font-size:10px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 </style></head><body><div class="box">
- <div class="orb idle" id="orb"></div>
- <div><b id="who"></b><div id="s">Connecting…</div></div>
- <button id="end">End call</button>
- <small>Voice by Mazed Percept-1. What you say goes to your own bot.</small>
+ <pre id="f"></pre>
+ <div class="bar"><div class="who"><span id="who"></span><span id="s">connecting</span></div><button id="end">End</button></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/livekit-client@2/dist/livekit-client.umd.min.js"></script>
 <script>
 (async () => {
   const person = new URLSearchParams(location.search).get('person') || 'ivan';
-  const s = document.getElementById('s'), orb = document.getElementById('orb');
-  document.getElementById('who').textContent = person[0].toUpperCase() + person.slice(1) + "'s bot";
+  const s = document.getElementById('s'), field = document.getElementById('f');
+  document.getElementById('who').textContent = person + "'s bot / percept-1";
+  // The field: rows of characters whose weight follows two travelling waves. The bot's voice lifts the
+  // middle band, your voice lifts the edges, silence lets it settle into dots.
+  const RAMP = ' .:-=+*#%@', COLS = 30, ROWS = 22;
+  let bot = 0, you = 0, botT = 0, youT = 0, t = 0;
+  setInterval(() => {
+    bot += (botT - bot) * 0.25; you += (youT - you) * 0.25; t += 0.09 + bot * 0.25 + you * 0.12;
+    let out = '';
+    for (let y = 0; y < ROWS; y++) {
+      const dy = (y - ROWS / 2) / (ROWS / 2);
+      for (let x = 0; x < COLS; x++) {
+        const dx = (x - COLS / 2) / (COLS / 2);
+        const wave = Math.sin(x * 0.42 + t) * Math.cos(y * 0.5 - t * 0.7) * 0.5 + 0.5;
+        const centre = Math.max(0, 1 - Math.hypot(dx, dy * 1.2));
+        const edge = Math.abs(dx);
+        const v = 0.10 + wave * (0.10 + centre * bot * 1.5 + edge * you * 1.1) + centre * bot * 0.35;
+        out += RAMP[Math.max(0, Math.min(RAMP.length - 1, Math.floor(v * RAMP.length)))];
+      }
+      out += '\n';
+    }
+    field.textContent = out;
+  }, 70);
   try {
-    const t = await (await fetch('voice-token?person=' + person)).json();
+    const tk = await (await fetch('voice-token?person=' + person)).json();
     const room = new LivekitClient.Room();
     room.on(LivekitClient.RoomEvent.TrackSubscribed, (track) => { if (track.kind === 'audio') document.body.appendChild(track.attach()); });
     room.on(LivekitClient.RoomEvent.ActiveSpeakersChanged, (sp) => {
-      const agent = sp.find(p => !p.isLocal); orb.style.transform = 'scale(' + (1 + (agent ? agent.audioLevel : 0) * 0.6) + ')';
-      s.textContent = agent ? 'Speaking…' : (sp.length ? 'Listening to you…' : 'Listening…');
+      const agent = sp.find(p => !p.isLocal), me = sp.find(p => p.isLocal);
+      botT = agent ? Math.min(1, agent.audioLevel * 2.2 + 0.25) : 0; youT = me ? Math.min(1, me.audioLevel * 2.2 + 0.25) : 0;
+      s.textContent = agent ? 'bot speaking' : (me ? 'listening to you' : 'listening');
     });
-    room.on(LivekitClient.RoomEvent.ParticipantConnected, () => { s.textContent = 'Your bot joined. Say something.'; orb.classList.remove('idle'); });
-    room.on(LivekitClient.RoomEvent.Disconnected, () => { s.textContent = 'Call ended.'; orb.classList.add('idle'); });
-    await room.connect(t.url, t.token);
+    room.on(LivekitClient.RoomEvent.ParticipantConnected, () => { s.textContent = 'bot joined / say something'; });
+    room.on(LivekitClient.RoomEvent.Disconnected, () => { s.textContent = 'call ended'; botT = youT = 0; });
+    await room.connect(tk.url, tk.token);
     await room.localParticipant.setMicrophoneEnabled(true);
-    s.textContent = 'Waiting for your bot to join…';
-    if (room.remoteParticipants.size) { s.textContent = 'Your bot joined. Say something.'; orb.classList.remove('idle'); }
+    s.textContent = room.remoteParticipants.size ? 'bot joined / say something' : 'waiting for your bot';
     document.getElementById('end').onclick = () => { room.disconnect(); parent.postMessage('anpit-voice-end', '*'); };
-  } catch (e) { s.textContent = 'Could not start voice: ' + e.message; }
+  } catch (e) { s.textContent = 'no voice: ' + e.message; }
 })();
 </script></body></html>"""
 

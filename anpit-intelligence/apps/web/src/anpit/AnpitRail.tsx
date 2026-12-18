@@ -80,7 +80,7 @@ function SpecsCanvas({ specs, onClose }: { specs: ReadonlyArray<Spec>; onClose: 
           type="button"
           onClick={runAudit}
           disabled={auditing}
-          className="rounded-full bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-60"
+          className="rounded-full bg-zinc-100 px-3 py-1.5 text-xs font-medium text-black disabled:opacity-60"
         >
           {auditing ? "Audit running…" : "Run audit"}
         </button>
@@ -103,7 +103,7 @@ function SpecsCanvas({ specs, onClose }: { specs: ReadonlyArray<Spec>; onClose: 
               className="flex w-full items-start gap-3 text-left"
               onClick={() => setOpen(open === spec.id ? null : spec.id)}
             >
-              <span className="mt-1.5 inline-block size-2 shrink-0 rounded-full bg-amber-400" />
+              <span className="mt-1.5 inline-block size-2 shrink-0 rounded-full bg-zinc-300" />
               <span className="flex-1">
                 <span className="block text-sm font-medium">{spec.title}</span>
                 <span className="text-muted-foreground block text-xs">
@@ -136,7 +136,7 @@ function routeOfThisDevice(): string {
 
 function RouteChip({ label }: { label: string }) {
   return (
-    <span className="shrink-0 rounded-full border border-emerald-500/60 bg-emerald-500/10 px-2 py-0.5 text-[10px] leading-4 font-medium whitespace-nowrap text-emerald-300">
+    <span className="shrink-0 rounded-full border border-zinc-500 bg-transparent uppercase tracking-wider px-2 py-0.5 text-[10px] leading-4 font-medium whitespace-nowrap text-zinc-200">
       {label}
     </span>
   );
@@ -189,7 +189,7 @@ function EnvironmentMap({ team, me }: { team: ReadonlyArray<TeamMember>; me: str
           <div key={machine} className="flex flex-col">
             {/* the route, drawn the way T3 Code draws it: a green line with the route's name on it */}
             <div className="flex h-11 items-center gap-3 pl-[22px]">
-              <span className="h-full w-0.5 rounded-full bg-emerald-500" />
+              <span className="h-full w-0.5 rounded-full bg-zinc-100" />
               <RouteChip label={routeOfThisDevice()} />
             </div>
             <div className="rounded-2xl border border-border bg-card">
@@ -197,7 +197,7 @@ function EnvironmentMap({ team, me }: { team: ReadonlyArray<TeamMember>; me: str
                 <span className="relative flex size-9 shrink-0 items-center justify-center rounded-lg bg-zinc-500/15">
                   <DeviceIcon kind="machine" />
                   <span
-                    className={`absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full border-2 border-[var(--card)] ${machine === "Offline" ? "bg-zinc-500" : "bg-emerald-500"}`}
+                    className={`absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full border-2 border-[var(--card)] ${machine === "Offline" ? "bg-zinc-500" : "bg-zinc-100"}`}
                   />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -224,7 +224,7 @@ function EnvironmentMap({ team, me }: { team: ReadonlyArray<TeamMember>; me: str
                       </span>
                     </span>
                     {member.key === me ? (
-                      <span className="shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] leading-4 text-emerald-300">
+                      <span className="shrink-0 rounded-full border border-zinc-600 bg-transparent px-2 py-0.5 text-[10px] leading-4 text-zinc-200">
                         you
                       </span>
                     ) : null}
@@ -243,7 +243,7 @@ function EnvironmentMap({ team, me }: { team: ReadonlyArray<TeamMember>; me: str
             <div key={label} className="flex items-center gap-3 rounded-2xl border border-border px-3 py-2.5">
               <span className="relative flex size-8 shrink-0 items-center justify-center rounded-lg bg-zinc-500/15">
                 <DeviceIcon kind="laptop" />
-                <span className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full border-2 border-[var(--background)] bg-emerald-500" />
+                <span className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full border-2 border-[var(--background)] bg-zinc-100" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[13px] leading-tight font-medium">{label}</span>
@@ -339,7 +339,7 @@ function TodoPanel({ items }: { items: ReadonlyArray<TodoItem> }) {
           >
             <div className="flex items-start gap-2">
               <span
-                className={`mt-0.5 inline-flex size-3.5 shrink-0 items-center justify-center rounded border ${item.done ? "border-emerald-500 bg-emerald-500 text-black" : "border-zinc-500"}`}
+                className={`mt-0.5 inline-flex size-3.5 shrink-0 items-center justify-center rounded border ${item.done ? "border-zinc-100 bg-zinc-100 text-black" : "border-zinc-500"}`}
               >
                 {item.done ? "✓" : ""}
               </span>
@@ -348,7 +348,7 @@ function TodoPanel({ items }: { items: ReadonlyArray<TodoItem> }) {
               </span>
             </div>
             {item.from ? (
-              <div className="mt-1.5 pl-5 text-[11px] text-amber-300">from {item.from}</div>
+              <div className="mt-1.5 pl-5 text-[11px] text-zinc-300">from {item.from}</div>
             ) : null}
           </div>
         ))}
@@ -413,7 +413,7 @@ export function AnpitRail() {
             <span className="block font-medium">Specs canvas</span>
             <span className="text-muted-foreground block text-xs">admin only</span>
           </span>
-          <span className="rounded-full bg-amber-400/15 px-2 py-0.5 text-xs text-amber-300">
+          <span className="rounded-full border border-zinc-600 bg-transparent px-2 py-0.5 text-xs text-zinc-300">
             {specs.length}
           </span>
         </button>
@@ -426,7 +426,7 @@ export function AnpitRail() {
             type="button"
             onClick={() => setVoiceOpen((open) => !open)}
             aria-label="Talk to your bot"
-            className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-[13px] font-medium text-white ${voiceOpen ? "bg-red-600" : "bg-emerald-600"}`}
+            className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-[12px] font-medium tracking-wider uppercase ${voiceOpen ? "border border-zinc-500 bg-transparent text-zinc-100" : "bg-zinc-100 text-black"}`}
           >
             <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
               <rect x="9" y="3" width="6" height="11" rx="3" />
