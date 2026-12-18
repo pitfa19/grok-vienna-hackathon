@@ -1,6 +1,6 @@
 # Demo: what runs today
 
-State at 17:20 on 18 Dec 2026. Three browser windows, one per person. Each window is its own instance of
+State at 17:50 on 18 Dec 2026. One browser window per person. Each window is its own instance of
 anpit intelligence (the T3 Code fork in `anpit-intelligence/`), all three running on Fabijan's Mac mini.
 Sign-in links are not in this repo: ask Fabijan.
 
@@ -28,12 +28,22 @@ The left rail in every window lists the team and the machine each bot runs on, r
 
 Marko's window never shows the buyer's enquiry.
 
+## Also in the app
+
+- **Delegating with a mention:** "Delegate this to @ana" works the same way as naming her.
+- **To-do panel:** on the right. A delegated task appears there with who sent it.
+- **Task cards:** messages from other bots are drawn as Task, Question, Answer and Done cards.
+- **Environments:** the left panel shows this device and its route, the machine with its bots, and every connected device.
+- **Specs canvas:** only in the admin's window, with a Run audit button.
+- **Generated UI:** "Show me last week's sales as a chart" draws a chart and a table in the chat.
+- **Voice:** "Talk to your bot" opens a Mazed Percept-1 call. What you say goes to your own bot. The agent joins the call. A spoken exchange has not been tested end to end.
+
+Clips of all of this are in `video/`. The newest is `anpit-intelligence-new-panel.mp4`.
+
 ## Not built
 
-- Approvals. The bot relays, the human answers and handles the work.
-- Building a tool from a spec. The specs stop at the admin's `specs/` folder.
-- Voice. The Percept-1 agent in `voice/` is not wired to the instances yet.
-- The specs canvas as a panel. Today the admin bot lists the specs in the chat.
+- Approvals as a separate step. The bot relays, the human answers and handles the work.
+- Building a tool from a spec. The specs stop at the admin's canvas.
 
 ## Who does what
 
