@@ -126,6 +126,111 @@ function SpecsCanvas({ specs, onClose }: { specs: ReadonlyArray<Spec>; onClose: 
   );
 }
 
+/** How this browser reaches the instance, named the way T3 Code names routes. */
+function routeOfThisDevice(): string {
+  const host = window.location.hostname;
+  if (host === "localhost" || host === "127.0.0.1") return "SSH";
+  if (host.endsWith(".ts.net")) return "Tailscale HTTPS";
+  return "Private network";
+}
+
+function RouteChip({ label }: { label: string }) {
+  return (
+    <span className="rounded-full border border-emerald-500/70 px-2 py-0.5 text-[10px] font-medium whitespace-nowrap text-emerald-300">
+      {label}
+    </span>
+  );
+}
+
+/**
+ * The environments map, sized for the rail: this device, the route it uses, the machines that run
+ * bots, who lives on each, and every other device signed in. A new device shows up by itself.
+ */
+function EnvironmentMap({ team, me }: { team: ReadonlyArray<TeamMember>; me: string }) {
+  const machines = new Map<string, TeamMember[]>();
+  for (const member of team) {
+    const name = member.online ? (member.machine ?? "This machine") : "Offline";
+    machines.set(name, [...(machines.get(name) ?? []), member]);
+  }
+  const devices = new Map<string, { via: string; reaches: string[] }>();
+  for (const member of team) {
+    for (const device of member.devices) {
+      const entry = devices.get(device.label) ?? {
+        via: device.via === "private network" ? "Tailscale HTTPS" : "SSH",
+        reaches: [],
+      };
+      entry.reaches.push(member.name);
+      devices.set(device.label, entry);
+    }
+  }
+  return (
+    <div className="flex flex-col gap-3 text-xs">
+      <div className="text-muted-foreground flex items-baseline justify-between text-[11px] font-semibold tracking-wider uppercase">
+        <span>Environments</span>
+        <span className="font-normal tracking-normal normal-case">
+          {machines.size} {machines.size === 1 ? "machine" : "machines"} · {devices.size}{" "}
+          {devices.size === 1 ? "device" : "devices"}
+        </span>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <span className="rounded-full border border-border bg-card px-3 py-1.5 font-medium">
+          This device
+        </span>
+        <span className="h-px flex-1 bg-emerald-500/70" />
+        <RouteChip label={routeOfThisDevice()} />
+      </div>
+
+      {[...machines.entries()].map(([machine, members]) => (
+        <div key={machine} className="ml-3 border-l-2 border-emerald-500/70 pl-3">
+          <div className="rounded-xl border border-border bg-card p-3">
+            <div className="flex items-center gap-2">
+              <span
+                className={`inline-block size-2 rounded-full ${machine === "Offline" ? "bg-zinc-500" : "bg-emerald-500"}`}
+              />
+              <span className="text-sm font-semibold">{machine}</span>
+            </div>
+            <div className="text-muted-foreground mt-0.5">
+              {members.length} {members.length === 1 ? "bot" : "bots"}
+            </div>
+            <div className="mt-2 flex flex-col gap-1.5">
+              {members.map((member) => (
+                <div key={member.key} className="flex items-baseline gap-1.5">
+                  <span className="font-medium">{member.name}</span>
+                  <span className="text-muted-foreground">{member.role}</span>
+                  {member.key === me ? (
+                    <span className="ml-auto rounded-full bg-emerald-500/15 px-1.5 text-[10px] text-emerald-300">
+                      you
+                    </span>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+
+      {devices.size > 0 ? (
+        <div className="flex flex-col gap-2">
+          <div className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
+            Devices connected
+          </div>
+          {[...devices.entries()].map(([label, device]) => (
+            <div key={label} className="flex items-center gap-2">
+              <span className="inline-block size-1.5 shrink-0 rounded-full bg-emerald-500" />
+              <span className="min-w-0 flex-1 truncate">
+                <span className="font-medium">{label}</span>
+                <span className="text-muted-foreground"> → {device.reaches.join(", ")}</span>
+              </span>
+              <RouteChip label={device.via} />
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 interface TodoItem {
   readonly done: boolean;
   readonly text: string;
@@ -229,9 +334,6 @@ export function AnpitRail() {
   const todo = usePolled<ReadonlyArray<TodoItem>>(`todo?person=${me}`, me !== "", []);
   const [canvasOpen, setCanvasOpen] = useState(false);
   const [voiceOpen, setVoiceOpen] = useState(false);
-  const machines = new Set(team.filter((member) => member.online).map((member) => member.machine));
-  const deviceCount = team.reduce((count, member) => count + member.devices.length, 0);
-
   return (
     <div className="anpit-rail flex h-full min-h-0 flex-col gap-5 overflow-y-auto px-4 pt-12 pb-4 text-sm">
       <div className="flex items-center gap-3">
@@ -241,43 +343,7 @@ export function AnpitRail() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <div className="text-muted-foreground flex items-baseline justify-between text-[11px] font-semibold tracking-wider uppercase">
-          <span>Team</span>
-          <span className="font-normal tracking-normal normal-case">
-            {machines.size} {machines.size === 1 ? "machine" : "machines"} · {deviceCount}{" "}
-            {deviceCount === 1 ? "device" : "devices"}
-          </span>
-        </div>
-        {team.map((member) => {
-          const isMe = member.key === me;
-          return (
-            <div
-              key={member.key}
-              className={`rounded-lg border p-3 ${isMe ? "border-border bg-card" : "border-transparent"}`}
-            >
-              <div className="flex items-center gap-2">
-                <span
-                  className={`inline-block size-2 rounded-full ${member.online ? "bg-emerald-500" : "bg-zinc-500"}`}
-                />
-                <span className="font-medium">{member.name}</span>
-                {isMe ? <span className="text-muted-foreground text-xs">you</span> : null}
-              </div>
-              <div className="text-muted-foreground mt-1 text-xs">{member.role}</div>
-              <div className="text-muted-foreground text-xs">
-                {member.online ? `runs on ${member.machine ?? "this machine"}` : "offline"}
-              </div>
-              {member.devices.map((device) => (
-                <div key={device.label} className="mt-1 flex items-center gap-1.5 text-xs">
-                  <span className="inline-block size-1.5 rounded-full bg-sky-400" />
-                  <span>{device.label}</span>
-                  <span className="text-muted-foreground">· {device.via}</span>
-                </div>
-              ))}
-            </div>
-          );
-        })}
-      </div>
+      <EnvironmentMap team={team} me={me} />
 
       {isAdmin ? (
         <button

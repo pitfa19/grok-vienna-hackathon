@@ -20,5 +20,5 @@ nav[aria-label="Thread breadcrumb"] li[aria-hidden] { display: none !important; 
 button[aria-label="Start voice input"] { display: none !important; }
 
 /* the to-do panel sits on the right, so the chat makes room for it */
-body.anpit-todo-open main[role="main"] { padding-right: 300px; }
+body.anpit-todo-open [data-slot="sidebar-wrapper"] { padding-right: 300px !important; box-sizing: border-box; }
 body.anpit-todo-open button[aria-label="Talk to your bot"] { right: 324px; }
