@@ -139,9 +139,8 @@ VOICE_PAGE = """<!doctype html><html><head><meta charset="utf-8"><meta name="vie
  <pre id="f"></pre>
  <div class="bar"><div class="who"><span id="who"></span><span id="s">connecting</span></div><button id="end">End</button></div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/livekit-client@2/dist/livekit-client.umd.min.js"></script>
 <script>
-(async () => {
+  // The field draws at once, before the call library has loaded.
   const person = new URLSearchParams(location.search).get('person') || 'ivan';
   const s = document.getElementById('s'), field = document.getElementById('f');
   document.getElementById('who').textContent = person + "'s bot / percept-1";
@@ -166,6 +165,10 @@ VOICE_PAGE = """<!doctype html><html><head><meta charset="utf-8"><meta name="vie
     }
     field.textContent = out;
   }, 70);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2/dist/livekit-client.umd.min.js"></script>
+<script>
+(async () => {
   try {
     const tk = await (await fetch('voice-token?person=' + person)).json();
     const room = new LivekitClient.Room();
