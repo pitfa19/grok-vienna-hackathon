@@ -11,7 +11,10 @@ or Pi for local models. Instances can run on different machines and reach each o
 
 | Where | Change |
 |---|---|
-| `apps/web/src/anpit/AnpitRail.tsx` | the left rail: the team, and the machine each bot runs on, read live from each instance |
+| `apps/web/src/anpit/AnpitRail.tsx` | the left panel (environments, bots, connected devices), the admin's specs canvas, the to-do panel and the voice button |
+| `apps/web/src/anpit/taskCard.tsx` | messages from other bots drawn as Task, Question, Answer and Done cards |
+| `anpit/api.py` | side service for the panel: team and devices, specs, to-do lists, the audit button and the voice page |
+| `../voice/anpit_voice.py` | the Percept-1 voice agent: what you say goes to your own bot |
 | `apps/web/src/anpit/anpit.css` | hides terminal, diffs, git, thread details and the model picker. Hide only, nothing removed |
 | `apps/web/src/components/AppSidebarLayout.tsx` | renders the rail in place of the thread list |
 | `apps/web/src/routes/_chat.index.tsx` | opens the instance's single chat on start |
@@ -41,6 +44,17 @@ pnpm exec vp run --filter @t3tools/web build && pnpm exec vp run --filter t3 bui
 T3BIN="node $PWD/apps/server/dist/bin.mjs" ./anpit/setup.sh     # three instances on ports 4101 to 4103
 node apps/server/dist/bin.mjs pair --base-dir ~/.anpit/ivan       # prints a sign-in link for Ivan's instance
 ```
+
+For the left panel, the to-do panel, the specs canvas and voice, also start the side service and the voice agent.
+Both read the Mazed and LiveKit keys from `.env` in the repository root (see `.env.example`):
+
+```sh
+cd ../voice
+uv run --with fastapi --with uvicorn ../anpit-intelligence/anpit/api.py &    # port 4100
+uv run anpit_voice.py dev &
+```
+
+The side service has no login of its own. Keep it on a private network.
 
 Then, in Ivan's window: "Give the Novak enquiry to Ana." A task arrives in Ana's chat. Her bot may ask Marko's bot
 a question on the way. When Ana answers, Ivan's bot reports it.
