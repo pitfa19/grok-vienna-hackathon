@@ -65,22 +65,24 @@ For every tool, record:
 | 6 Rules in code | Plain Python checks in each tool and the server | [`contracts/`](../contracts/README.md) | in process | self hosted | free | tried (approval rule in `voice/`) |
 | 6 Rules in code | Cerbos | https://cerbos.dev/features-benefits-and-use-cases/agentic-authorization | self-hosted policy service, MCP integration, decisions logged with policy version | self hosted | free (open source) | read |
 | 6 Rules in code | Permit.io | https://docs.permit.io/permit-mcp-gateway/human-in-the-loop | SaaS control plane + self-hosted PDP; agent templates; human-in-the-loop gateway | self hosted PDP | free tier | read |
-| 6 Rules in code | Oso | https://www.osohq.com | embedded library or Oso Cloud (Polar policies) | self hosted or cloud | free tier | read |
-| 6 Rules in code | Open Policy Agent | https://www.openpolicyagent.org | sidecar / library (Rego) | self hosted | free | no |
+| 6 Rules in code | Oso | https://www.osohq.com/docs | HTTP API + SDKs, Polar policies | Oso Cloud; Enterprise: on-prem or custom residency | free Developer plan, paid tiers | read |
+| 6 Rules in code | Open Policy Agent | https://www.openpolicyagent.org/docs | REST API server, Go library, CLI (Rego); sidecar via Envoy | self hosted | free (Apache 2.0) | read |
+| 6 Rules in code | NeMo Guardrails (untrusted input, injection checks) | https://docs.nvidia.com/nemo/guardrails/latest/index.html | Python SDK, own server, LangChain | self hosted | free (open source) | read |
+| 6 Rules in code | Guardrails AI (input/output validators) | https://github.com/guardrails-ai/guardrails | Python SDK, Hub validators, server | self hosted | free (Apache 2.0) | read (README; docs pages 404) |
 | 7 Models | Grok (xAI API) | https://docs.x.ai | API | US | hackathon credits | tried |
-| 7 Models | Mistral La Plateforme (private model) | https://docs.mistral.ai | API, OpenAI-like | EU by default | pay as you go | read |
-| 7 Models | Scaleway Generative APIs | https://www.scaleway.com/en/generative-apis/ | OpenAI-compatible API | EU (Paris), no reuse of inputs | pay as you go | read |
-| 7 Models | IONOS AI Model Hub | https://www.ionos.com/en-ie/digitalguide/e-mail/technical-matters/european-ai/ | OpenAI-compatible API | EU (Germany), no-training guarantee | pay as you go | read |
-| 7 Models | OVHcloud AI Endpoints | https://endpoints.ai.cloud.ovh.net | API, open-weight models | EU (France), zero retention | pay as you go | read |
-| 7 Models | Ollama (on-prem) | https://ollama.com | local API | self hosted | free | no |
-| 8 Data connectors | Apify | https://docs.apify.com/api/v2 | REST API, 1000s of actors (e.g. Google Maps) | EU / US | hackathon credits | tried |
-| 8 Data connectors | Olostep | https://docs.olostep.com | REST API (scrape, crawl, batch) | unknown | hackathon credits | tried |
-| 8 Data connectors | n8n | https://docs.n8n.io | 400+ ready connectors (email, Drive, XML feeds) | self hosted or cloud (EU) | free self hosted | read |
-| 8 Data connectors | Composio | https://composio.dev | MCP / SDK connectors to SaaS apps | US | free tier | no |
+| 7 Models | Mistral (La Plateforme / Studio) | https://docs.mistral.ai | API, Python/TS SDKs; EU endpoint `api.eu.mistral.ai` | EU; zero retention on request, case by case | free plan, then per token | read |
+| 7 Models | Scaleway Generative APIs | https://www.scaleway.com/en/docs/generative-apis/ | OpenAI-compatible API | EU (Paris only); prompts not stored | per token | no (site blocked fetches; facts from search snippets) |
+| 7 Models | IONOS AI Model Hub | https://docs.ionos.com/cloud/ai/ai-model-hub | OpenAI-compatible API | German provider; hosting not stated on docs page | paid | no (docs opened, hosting and cost unconfirmed) |
+| 7 Models | OVHcloud AI Endpoints | https://www.ovhcloud.com/en/public-cloud/ai-endpoints/ | OpenAI-compatible API | EU; docs say user data not stored | per token, free playground | read |
+| 7 Models | Ollama (on-prem) | https://docs.ollama.com | local REST API, OpenAI-compatible | self hosted | free (MIT) | read |
+| 8 Data connectors | Apify | https://docs.apify.com/api/v2 | REST API, Python/Node clients, webhooks, MCP (https://mcp.apify.com) | not stated | hackathon credits | tried |
+| 8 Data connectors | Olostep | https://docs.olostep.com | REST API, Python/Node SDKs, MCP, CLI | not stated; sample output stored in AWS us-east-1 (US) | hackathon credits | tried |
+| 8 Data connectors | n8n | https://docs.n8n.io/integrations/ | built-in nodes, HTTP node, MCP | self hosted or n8n Cloud | free self hosted (fair-code), cloud paid | read |
+| 8 Data connectors | Composio | https://docs.composio.dev | Python/TS SDKs, MCP URL per session, REST | cloud; Enterprise self host / VPC | free (10k tool calls/mo), paid tiers | read |
 | 9 Session log | JSONL event file | [`contracts/`](../contracts/README.md) | file | self hosted | free | tried |
-| 9 Session log | Langfuse | https://langfuse.com/docs | SDK, OpenTelemetry; EU cloud region | EU cloud or self hosted | free tier, sponsor | no |
-| 9 Session log | Arize Phoenix | https://docs.arize.com/phoenix | OpenTelemetry | self hosted | free (open source) | no |
-| 9 Session log | OpenTelemetry GenAI conventions | https://opentelemetry.io/docs/specs/semconv/gen-ai/ | standard trace format | any | free | no |
+| 9 Session log | Langfuse | https://langfuse.com/docs | SDKs, native OpenTelemetry | EU cloud (AWS Ireland), US, or self hosted | free self hosted (MIT), cloud paid tiers; sponsor | read |
+| 9 Session log | Arize Phoenix | https://arize.com/docs/phoenix | OpenTelemetry / OpenInference, single container | self hosted | free (Elastic License 2.0) | read |
+| 9 Session log | OpenTelemetry GenAI conventions | https://github.com/open-telemetry/semantic-conventions-genai | standard for agent and LLM spans | any | free | read |
 | 10 Audit | Grok reasoning model over `events.jsonl` (card D1) | https://docs.x.ai | API | US | hackathon credits | no (in build) |
 | 10 Audit | LiteLLM Lens (parallel reviewer agents find failure patterns) | https://docs.litellm.ai/blog/lens-failure-patterns | open source, reads traces | self hosted | free | read |
 | 10 Audit | Strands Evals failure detection | https://aws.amazon.com/blogs/machine-learning/ai-agent-failure-detection-and-root-cause-analysis-with-strands-evals/ | SDK, LLM detectors over traces, evidence + confidence | self hosted / AWS | free SDK | read |
