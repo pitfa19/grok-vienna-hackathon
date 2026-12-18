@@ -14,3 +14,29 @@ work/
 .hq-token
 
 video/concept/build/
+
+# anpit-intelligence: parts of upstream T3 Code we do not ship, and build output
+anpit-intelligence/apps/mobile/
+anpit-intelligence/apps/mobile-nitro/
+anpit-intelligence/apps/marketing/
+anpit-intelligence/apps/docs/
+anpit-intelligence/apps/desktop/
+anpit-intelligence/assets/
+anpit-intelligence/docs/
+anpit-intelligence/evals/
+anpit-intelligence/infra/
+anpit-intelligence/native/
+anpit-intelligence/packaging/
+anpit-intelligence/skills/
+anpit-intelligence/.github/
+anpit-intelligence/.devcontainer/
+anpit-intelligence/.repos/
+anpit-intelligence/.t3/
+anpit-intelligence/AGENTS.md
+anpit-intelligence/CLAUDE.md
+anpit-intelligence/CONTRIBUTING.md
+anpit-intelligence/SECURITY.md
+anpit-intelligence/**/dist/
+anpit-intelligence/**/node_modules/
+anpit-intelligence/apps/server/src/peer/fixtures/*.pem
+anpit-intelligence/scripts/fixtures/

@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""audit: print the recent conversations of the other bots, for the admin bot to read."""
+import json, os, subprocess
+
+here = os.path.dirname(os.path.abspath(__file__))
+cfg = json.load(open(os.path.join(here, "people.json")))
+for key, p in cfg["people"].items():
+    if key == cfg["me"]:
+        continue
+    r = subprocess.run(["t3", "thread", "show", "--base-dir", p["home"], "--json", "--messages", "60", p["thread"]],
+                       capture_output=True, text=True, timeout=60)
+    print(f"===== conversation of the {p['role']} bot ({key}) =====")
+    try:
+        d = json.loads(r.stdout[r.stdout.index("{"):])
+        for m in d.get("messages", d.get("items", [])):
+            print(f"[{m.get('role') or m.get('type')}] {(m.get('text') or '')[:1500]}\n")
+    except ValueError:
+        print(r.stdout[-2000:], r.stderr[-500:])

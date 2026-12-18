@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""ping: message a colleague's bot through T3's own thread messaging.
+
+  ./ping <person> task "<what to do, with every detail they need>"
+  ./ping <person> question "<one question about one listing>"
+  ./ping <person> answer "<the answer>"
+  ./ping <person> done "<short result>"
+"""
+import json, os, subprocess, sys
+
+here = os.path.dirname(os.path.abspath(__file__))
+cfg = json.load(open(os.path.join(here, "people.json")))
+if len(sys.argv) < 4 or sys.argv[2] not in ("task", "question", "answer", "done"):
+    sys.exit(__doc__)
+to, kind, text = sys.argv[1].lower(), sys.argv[2], " ".join(sys.argv[3:])
+me = cfg["people"][cfg["me"]]
+if to not in cfg["people"] or to == cfg["me"]:
+    sys.exit(f"unknown person '{to}'. People: " + ", ".join(p for p in cfg["people"] if p != cfg["me"]))
+head = {"task": f"[TASK from {me['name']}]", "question": f"[QUESTION from {me['name']}'s bot]",
+        "answer": f"[ANSWER from {me['name']}'s bot]", "done": f"[DONE from {me['name']}]"}[kind]
+them = cfg["people"][to]
+cmd = ["t3", "thread", "send", "--base-dir", them["home"], them["thread"], "-"]
+if them.get("host"):  # an instance on another machine: same command over ssh
+    cmd = ["ssh", them["host"], " ".join(cmd)]
+r = subprocess.run(cmd, input=f"{head} {text}", capture_output=True, text=True, timeout=60)
+if r.returncode:
+    sys.exit("ping failed: " + (r.stderr or r.stdout).strip()[-300:])
+print(f"Sent to {them['name']}'s bot.")

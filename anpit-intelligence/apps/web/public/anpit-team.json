@@ -1,0 +1,5 @@
+[
+  { "key": "ivan", "name": "Ivan", "role": "Director · admin", "port": 4101 },
+  { "key": "ana", "name": "Ana", "role": "Estate agent", "port": 4102 },
+  { "key": "marko", "name": "Marko", "role": "Estate agent", "port": 4103 }
+]

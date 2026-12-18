@@ -1,0 +1,17 @@
+/* anpit intelligence: hide T3 Code's coding controls. Hide only, nothing is removed. */
+
+/* no thread-list resize handle on the slim rail */
+[data-app-sidebar] [data-slot="sidebar-rail"] { display: none; }
+
+/* header: no terminal, diff or details toggles, and no project part in the breadcrumb */
+button[aria-label="Toggle thread details panel"],
+button[aria-label="Toggle terminal drawer"],
+button[aria-label="Toggle right panel"] { display: none !important; }
+nav[aria-label="Thread breadcrumb"] li:first-child,
+nav[aria-label="Thread breadcrumb"] li[aria-hidden] { display: none !important; }
+
+/* no workspace, editor, branch or git panel */
+[aria-label="Thread details"] { display: none !important; }
+
+/* composer: no model picker; the engine is set per instance by the admin */
+button[aria-label="Attach files"] + div > button:not([aria-label*="voice" i]) { display: none !important; }
