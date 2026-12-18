@@ -1,1 +1,0 @@
-# Specs to software company
