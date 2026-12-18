@@ -2,13 +2,13 @@
 id: A1-voice
 lane: A
 title: Percept-1 front door: assign tasks, announce approvals
-status: proposed
-human: null
-agent: none
+status: doing
+human: frane
+agent: claude-code
 branch: card/A1-voice
-paths: [voice/, agent.py]
+paths: [voice/, .env.example]
 depends_on: [contracts]
-updated: 2026-12-18T15:50
+updated: 2026-12-18T15:53
 ---
 Box 1. Josip's agent.py, retargeted to the brokerage vault.
 
@@ -19,3 +19,4 @@ Saying 'give the Split enquiry to Ana' creates tasks/<id>.md; a new pending appr
 
 ## Log
 - 15:50 created (proposed)
+- 15:53 claimed by frane / claude-code; building standalone Percept-1 voice demo first
