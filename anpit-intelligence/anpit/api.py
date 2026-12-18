@@ -161,7 +161,7 @@ VOICE_PAGE = """<!doctype html><html><head><meta charset="utf-8"><meta name="vie
         const v = 0.10 + wave * (0.10 + centre * bot * 1.5 + edge * you * 1.1) + centre * bot * 0.35;
         out += RAMP[Math.max(0, Math.min(RAMP.length - 1, Math.floor(v * RAMP.length)))];
       }
-      out += '\n';
+      out += String.fromCharCode(10);
     }
     field.textContent = out;
   }, 70);
