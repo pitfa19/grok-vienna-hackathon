@@ -18,15 +18,40 @@ We present the proposal as an invitation. Imploa, one of the organisers, is an A
 
 ## The loop
 
-![Loop diagram](images/loop-diagram.png)
+```mermaid
+flowchart LR
+    NT["Non tech company"] --> VUI["Voice and gen UI"]
+    VUI --> CV["Shared canvas with specs"]
+    CV -- input --> CF["Software company: code factory"]
+    CF -- output --> TL["Tools"]
+    TL --> NT
+```
 
-A non tech company talks to its tools through voice and generative UI. What comes out of that side is specs. The software company takes the specs as input, builds tools, and sends the tools back to the non tech company, which uses them and produces the next round of specs.
+Source drawing: [images/framework-loop.excalidraw](images/framework-loop.excalidraw). The earlier version of the loop, before the canvas was added, is [images/loop-diagram.png](images/loop-diagram.png).
+
+A non tech company talks to its tools through voice and generative UI. What comes out of that side is specs, which sit on the shared canvas. The software company takes the specs as input, builds tools, and sends the tools back to the non tech company, which uses them and produces the next round of specs.
 
 ## Where this sits in the market
 
-![Market overview](images/market-overview.png)
+The market overview puts companies on the same loop, grouped by the part they cover: voice and generative UI, specs and shared workspaces, coding agent orchestrators, AI implementation partners, output and internal tools, and the feedback loop. The overview itself, with company logos, is [images/market-overview.png](images/market-overview.png), and the editable source is [images/market-overview.excalidraw](images/market-overview.excalidraw).
 
-The market overview puts companies on the same loop, grouped by the part they cover: voice and generative UI, specs and shared workspaces, coding agent orchestrators, AI implementation partners, output and internal tools, and the feedback loop. The editable source is [images/market-overview.excalidraw](images/market-overview.excalidraw).
+```mermaid
+flowchart LR
+    subgraph Loop["The loop"]
+        direction LR
+        NT["Non tech company"] --> VUI["Voice and gen UI"]
+        VUI --> SP["Specs"]
+        SP --> SC["Software company"]
+        SC --> TL["Tools"]
+        TL --> NT
+    end
+    C1["1 Voice and gen UI: early or underbuilt"] -.-> VUI
+    C2["2 Specs and shared workspace: growing"] -.-> SP
+    C3["3 Coding agent orchestrators: most saturated"] -.-> SC
+    C4["4 AI implementation partners: services and FDE model"] -.-> SC
+    C5["5 Output and internal tools: provided"] -.-> TL
+    C6["6 Feedback loop, tools to voice and gen UI: least saturated"] -.-> TL
+```
 
 ## Documents
 

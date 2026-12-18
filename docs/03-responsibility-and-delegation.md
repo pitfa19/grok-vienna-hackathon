@@ -21,6 +21,38 @@ The company second brain sits underneath, but directors and employees should not
 3. The employee replies, asks a question, or just does the work. The bot can prepare drafts or gather information in the meantime.
 4. When the work is done and the employee has approved it, the bot tells the director.
 
+```mermaid
+sequenceDiagram
+    participant D as Director
+    participant DB as Director's bot
+    participant EB as Employee's bot
+    participant E as Employee
+    D->>DB: Assign task by message or voice
+    DB->>EB: Assignment
+    EB->>EB: Add to employee's to-do list
+    EB->>E: Notify about the task
+    E->>EB: Reply, ask a question, or do the work
+    EB->>E: Drafts or gathered information
+    E->>EB: Approve the result
+    EB->>DB: Done
+    DB->>D: Notify that the task is done
+```
+
+The employee talks only to their own bot. Subagents that the bot starts stay behind it:
+
+```mermaid
+flowchart LR
+    H["Human owner"] <--> P["Parent bot"]
+    P --> S1["Subagent"]
+    P --> S2["Subagent"]
+    S1 --> P
+    S2 --> P
+    P <-.-> O["Other person's parent bot"]
+```
+
+Responsibility runs the other way. A subagent's mistake belongs to the parent bot, and the parent bot's work belongs to its human.
+
+
 The director keeps control of who gets which task. The framework does not require automatic assignment, and in the pilot case the director wants to keep assigning enquiries by hand.
 
 ## What gets logged

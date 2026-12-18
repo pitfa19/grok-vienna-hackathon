@@ -10,6 +10,17 @@ Not everything in the second brain can be seen by everyone, and not everything c
 - Only data that a human has approved as public can go to the shared part or to an outside cloud model.
 - Moving data from private to shared needs an explicit human approval. Nothing crosses that line on its own.
 
+```mermaid
+flowchart LR
+    U["Untrusted input: customer emails, listing feeds"] --> DC["Deterministic controller: permissions, hard constraints, model choice"]
+    DC --> PKB["Private part: enquiries, private notes, derived data"]
+    PKB --> PM["Private model"]
+    PKB --> HG{"Human approval to share"}
+    HG -- approved public data only --> SKB["Shared part: approved public data"]
+    SKB --> CM["Shared or cloud model"]
+```
+
+
 ## Rules in code, not in prompts
 
 Permissions and hard constraints are enforced by ordinary deterministic code. A prompt that asks a model to respect a budget or a permission is not enough, because the model can ignore it.

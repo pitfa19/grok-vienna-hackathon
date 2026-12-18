@@ -29,3 +29,26 @@ The director assigns a buyer enquiry to an estate agent by voice or message. The
 Later, the audit goes through the sessions and notices that listing copy keeps being rewritten by hand for three different portals. It writes a spec for a tool that produces the three descriptions from one fact sheet, and the spec appears on the shared canvas for the software company.
 
 The demo shows the loop from [01](01-overview.md) on one real kind of business: work moves between people through their bots, a human stays responsible, and a repeated chore turns into a spec.
+
+```mermaid
+sequenceDiagram
+    participant D as Director
+    participant AB as Assigned agent's bot
+    participant CB as Consulted colleague's bot
+    participant C as Consulted colleague
+    participant A as Assigned estate agent
+    participant AU as Async audit
+    participant CV as Shared canvas
+    D->>AB: Assign buyer enquiry by voice or message
+    AB->>A: Add to to-do list and notify
+    AB->>AB: Draft reply and find alternatives, with subagents if needed
+    AB->>CB: Question about one property
+    CB->>C: Show only that question
+    C->>CB: Answer
+    CB->>AB: Answer about that property
+    AB->>A: Draft for review
+    A->>AB: Edit, approve, own the reply
+    AU->>AU: Find listing copy rewritten by hand for three portals
+    AU->>CV: Spec for a tool that writes three descriptions
+```
+

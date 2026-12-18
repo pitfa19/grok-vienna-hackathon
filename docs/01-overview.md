@@ -18,6 +18,16 @@ Each person in the company is one human and one bot, treated as a single entity 
 
 Sessions are logged. An audit reads the logs, not necessarily as they happen, and looks for repeated manual steps, blocked tasks and missing tools. Each finding becomes a spec ([06](06-session-audit-to-specs.md)). The specs appear on a shared canvas that the software company uses to build the tools ([07](07-shared-canvas.md)).
 
+```mermaid
+flowchart LR
+    NT["Non tech company"] --> VUI["Voice and gen UI"]
+    VUI --> CV["Shared canvas with specs"]
+    CV -- input --> CF["Software company: code factory"]
+    CF -- output --> TL["Tools"]
+    TL --> NT
+```
+
+
 ## Why we wrote it this way
 
 Plenty of products already help developers run coding agents, and that part of the market is crowded. Giving every employee a personal agent is also getting crowded, mostly in enterprise products, several of them built around Slack: RetoolOS launched a beta with "a personal agent for every employee" on 15 December 2026 ([Retool](https://retool.com/blog/introducing-retoolos)), YC released qm as a multiplayer agent harness for teams in Slack and on the web ([GitHub](https://github.com/yc-software/qm)), OneCLI gives every employee a sandboxed personal agent ([Launch HN](https://news.ycombinator.com/item?id=49363710)), and Block's Buzz is a workspace where humans and agents share rooms ([Block](https://block.xyz/inside/introducing-buzz-where-humans-and-agents-work-together)). What we have not found is a product that closes the loop from the bot sessions of non tech employees to specs for an outside software partner. Today that loop usually runs through a person: a consultant or a forward deployed engineer watches how a client works and writes the requirements by hand. We think agents can do a good part of that observation, as long as a human still decides what gets built and a software company still builds it.

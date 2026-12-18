@@ -2,6 +2,19 @@
 
 The shared canvas is the place where the SMB and the outside software company meet. Specs from the audit, and from any direct feature requests, appear there. The software company reads them, asks questions, builds the tools and ships them back.
 
+```mermaid
+flowchart TB
+    S["Logged bot sessions"] --> A["Async audit"]
+    A --> F["Findings: broken processes, repeated ad hoc runs, missing tools"]
+    FR["Direct feature requests"] --> SP["Specs"]
+    F --> SP
+    SP --> AD{"Admin or authorised employee reviews"}
+    AD --> CV["Shared canvas"]
+    CV --> SW["Software company builds the tool"]
+    SW --> T["Tool goes back into daily work"]
+```
+
+
 ## Why an outside company
 
 Many small businesses do not want to become software companies. They want tools that work and someone who is responsible when a tool breaks. The canvas lets them keep that arrangement: the business describes its problems through its daily work, and the software company stays responsible for the code.
