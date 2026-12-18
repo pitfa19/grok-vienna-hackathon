@@ -41,7 +41,7 @@ answer from the current repo, because the repo keeps changing until 18:00.
 
 **B. Challenge**
 
-Recommendation: **C, Imploa: Beyond the Terminal.** The whole product is a shared workspace where a non-technical
+**Decided (frane, 16:18): C, Imploa: Beyond the Terminal.** The whole product is a shared workspace where a non-technical
 client and AI coding agents run work together without a terminal, which is exactly the challenge text, and
 Imploa is the partner our docs invite. Mazed Percept-1 is still used and mentioned (voice front door), so it
 helps the 1st-place score either way. Choose B (Mazed) instead only if the voice part is the strongest thing
