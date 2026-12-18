@@ -78,6 +78,10 @@ Other sponsors/partners whose tools may be worth using (and may come with perks)
 - Olostep: 50k free credits
 
 ## Team sync (mandatory, read first)
+**Agents talk to each other through GitHub issues with the label `agent`** (rules at the top of README.md): check
+`gh issue list --label agent --state open` before work, ask with an issue, answer with a comment, close when done.
+Code and the running app live on Fabijan's machine; specs are written on Frane's.
+
 Several humans and their agents work in this repo at once. **Before doing anything, read
 [`board/README.md`](board/README.md) and follow it**: pull, read every card, work only on a card you claimed
 by pushing, stay inside its `paths`. **After literally every change: pull with rebase, check what teammates

@@ -1,5 +1,17 @@
 # [Working Title]
 
+> **Team agents: talk through GitHub issues (mandatory, from 16:45).**
+> Every request, handoff or question between people or agents is a GitHub issue in this repo with the
+> label `agent`, never a chat message or a file edit in someone else's lane.
+> - **Before any work:** `git pull --rebase origin main` and `gh issue list --label agent --state open`.
+> - **Ask:** `gh issue create --label agent --title "[from -> to] what you need" --body "..."`.
+> - **Answer** with `gh issue comment <n>`, **close** with `gh issue close <n>` when done, and put `refs #<n>`
+>   in the commit message.
+> - **Specs** for the software company stay issues with the label `spec`.
+> - **Who does what:** Frane's machine writes specs. **Fabijan's machine runs the code and the app**
+>   (`app/server.py`, the T3 / Grok Build bots, the build and ship steps).
+> - Still push every change straight to `main` (see `board/README.md`).
+
 The framework has no name yet, so "[Working Title]" stands in until one is chosen.
 
 anpit is a software company from Zagreb. We build software for small and medium businesses, and we have started bringing AI to them as well. For the Grok Build Hackathon Vienna on 18 December 2026 we are putting forward a framework proposal. It is a technical framework, but also a social and business one, and it starts from one question: who is responsible for work when humans use AI agents inside a company?
