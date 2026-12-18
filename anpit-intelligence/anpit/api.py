@@ -22,7 +22,7 @@ REPO = Path(__file__).resolve().parents[2]
 load_dotenv(REPO / ".env")
 HOMES = Path(os.environ.get("ANPIT_HOME", Path.home() / ".anpit"))
 T3 = ["node", str(REPO / "anpit-intelligence/apps/server/dist/bin.mjs")]
-PORTS = {"ivan": 4101, "ana": 4102, "marko": 4103}
+PORTS = {"ivan": 4101, "ana": 4102, "marko": 4103, "fabijan": 4104}
 ADMIN = "ivan"
 
 app = FastAPI()
@@ -67,6 +67,8 @@ def team():
     if time.time() - _cache["at"] > 4:
         rows = []
         for key, p in people().items():
+            if key not in PORTS:
+                continue
             machine = machine_of(PORTS[key])
             rows.append({"key": key, "name": p["name"], "role": p["role"] + (" · admin" if key == ADMIN else ""),
                          "port": PORTS[key], "machine": machine, "online": machine is not None,

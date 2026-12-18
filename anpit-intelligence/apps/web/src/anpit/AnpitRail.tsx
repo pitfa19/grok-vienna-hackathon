@@ -136,15 +136,26 @@ function routeOfThisDevice(): string {
 
 function RouteChip({ label }: { label: string }) {
   return (
-    <span className="rounded-full border border-emerald-500/70 px-2 py-0.5 text-[10px] font-medium whitespace-nowrap text-emerald-300">
+    <span className="shrink-0 rounded-full border border-emerald-500/60 bg-emerald-500/10 px-2 py-0.5 text-[10px] leading-4 font-medium whitespace-nowrap text-emerald-300">
       {label}
     </span>
   );
 }
 
+function SectionTitle({ title, note }: { title: string; note?: string }) {
+  return (
+    <div className="flex items-baseline justify-between px-1">
+      <span className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
+        {title}
+      </span>
+      {note ? <span className="text-muted-foreground text-[11px]">{note}</span> : null}
+    </div>
+  );
+}
+
 /**
- * The environments map, sized for the rail: this device, the route it uses, the machines that run
- * bots, who lives on each, and every other device signed in. A new device shows up by itself.
+ * The environments map, sized for the rail: this device and its route, the machines that run bots,
+ * who lives on each, and every other device signed in. A new device shows up by itself.
  */
 function EnvironmentMap({ team, me }: { team: ReadonlyArray<TeamMember>; me: string }) {
   const machines = new Map<string, TeamMember[]>();
@@ -164,63 +175,70 @@ function EnvironmentMap({ team, me }: { team: ReadonlyArray<TeamMember>; me: str
     }
   }
   return (
-    <div className="flex flex-col gap-3 text-xs">
-      <div className="text-muted-foreground flex items-baseline justify-between text-[11px] font-semibold tracking-wider uppercase">
-        <span>Environments</span>
-        <span className="font-normal tracking-normal normal-case">
-          {machines.size} {machines.size === 1 ? "machine" : "machines"} · {devices.size}{" "}
-          {devices.size === 1 ? "device" : "devices"}
-        </span>
-      </div>
-
-      <div className="flex items-center gap-2">
-        <span className="rounded-full border border-border bg-card px-3 py-1.5 font-medium">
-          This device
-        </span>
-        <span className="h-px flex-1 bg-emerald-500/70" />
-        <RouteChip label={routeOfThisDevice()} />
-      </div>
-
-      {[...machines.entries()].map(([machine, members]) => (
-        <div key={machine} className="ml-3 border-l-2 border-emerald-500/70 pl-3">
-          <div className="rounded-xl border border-border bg-card p-3">
-            <div className="flex items-center gap-2">
-              <span
-                className={`inline-block size-2 rounded-full ${machine === "Offline" ? "bg-zinc-500" : "bg-emerald-500"}`}
-              />
-              <span className="text-sm font-semibold">{machine}</span>
-            </div>
-            <div className="text-muted-foreground mt-0.5">
-              {members.length} {members.length === 1 ? "bot" : "bots"}
-            </div>
-            <div className="mt-2 flex flex-col gap-1.5">
-              {members.map((member) => (
-                <div key={member.key} className="flex items-baseline gap-1.5">
-                  <span className="font-medium">{member.name}</span>
-                  <span className="text-muted-foreground">{member.role}</span>
-                  {member.key === me ? (
-                    <span className="ml-auto rounded-full bg-emerald-500/15 px-1.5 text-[10px] text-emerald-300">
-                      you
+    <div className="flex flex-col gap-6 text-xs">
+      <div className="flex flex-col gap-2">
+        <SectionTitle
+          title="Environments"
+          note={`${machines.size} ${machines.size === 1 ? "machine" : "machines"}`}
+        />
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-border bg-card px-3 py-2.5">
+          <span className="font-medium">This device</span>
+          <RouteChip label={routeOfThisDevice()} />
+        </div>
+        {[...machines.entries()].map(([machine, members]) => (
+          <div key={machine} className="flex flex-col">
+            <div className="ml-5 h-3 w-0.5 bg-emerald-500/60" />
+            <div className="rounded-xl border border-border bg-card">
+              <div className="flex items-center gap-2 border-b border-border px-3 py-2.5">
+                <span
+                  className={`inline-block size-2 shrink-0 rounded-full ${machine === "Offline" ? "bg-zinc-500" : "bg-emerald-500"}`}
+                />
+                <span className="min-w-0 flex-1 truncate text-[13px] font-semibold">{machine}</span>
+                <span className="text-muted-foreground shrink-0 text-[11px]">
+                  {members.length} {members.length === 1 ? "bot" : "bots"}
+                </span>
+              </div>
+              <div className="flex flex-col gap-2.5 px-3 py-3">
+                {members.map((member) => (
+                  <div key={member.key} className="flex items-center gap-2.5">
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-zinc-700 text-[11px] font-semibold text-white">
+                      {member.name.slice(0, 1)}
                     </span>
-                  ) : null}
-                </div>
-              ))}
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[13px] leading-tight font-medium">
+                        {member.name}
+                      </span>
+                      <span className="text-muted-foreground block truncate text-[11px] leading-tight">
+                        {member.role}
+                      </span>
+                    </span>
+                    {member.key === me ? (
+                      <span className="shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] leading-4 text-emerald-300">
+                        you
+                      </span>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
 
       {devices.size > 0 ? (
         <div className="flex flex-col gap-2">
-          <div className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
-            Devices connected
-          </div>
+          <SectionTitle title="Connected devices" note={String(devices.size)} />
           {[...devices.entries()].map(([label, device]) => (
-            <div key={label} className="flex items-center gap-2">
+            <div
+              key={label}
+              className="flex items-center gap-2 rounded-xl border border-border px-3 py-2.5"
+            >
               <span className="inline-block size-1.5 shrink-0 rounded-full bg-emerald-500" />
-              <span className="min-w-0 flex-1 truncate">
-                <span className="font-medium">{label}</span>
-                <span className="text-muted-foreground"> → {device.reaches.join(", ")}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[13px] leading-tight font-medium">{label}</span>
+                <span className="text-muted-foreground block truncate text-[11px] leading-tight">
+                  signed in to {device.reaches.join(", ")}
+                </span>
               </span>
               <RouteChip label={device.via} />
             </div>
@@ -307,20 +325,13 @@ function VoiceCall({ person, onClose }: { person: string; onClose: () => void })
     return () => window.removeEventListener("message", onMessage);
   }, [onClose]);
   return (
-    <div className="fixed right-6 bottom-36 z-50 h-80 w-72 overflow-hidden rounded-2xl border border-border shadow-2xl">
+    <div className="h-64 shrink-0 overflow-hidden rounded-xl border border-border">
       <iframe
         title="Voice"
         src={api(`voice?person=${person}`)}
         allow="microphone; autoplay"
         className="size-full border-0"
       />
-      <button
-        type="button"
-        onClick={onClose}
-        className="absolute top-2 right-3 text-xs text-zinc-400"
-      >
-        close
-      </button>
     </div>
   );
 }
@@ -335,11 +346,17 @@ export function AnpitRail() {
   const [canvasOpen, setCanvasOpen] = useState(false);
   const [voiceOpen, setVoiceOpen] = useState(false);
   return (
-    <div className="anpit-rail flex h-full min-h-0 flex-col gap-5 overflow-y-auto px-4 pt-12 pb-4 text-sm">
-      <div className="flex items-center gap-3">
+    <div className="anpit-rail flex h-full min-h-0 flex-col gap-6 overflow-y-auto px-3 pt-12 pb-3 text-sm">
+      <div className="flex items-center gap-3 px-1">
         <img src="/anpit-logo.png" alt="anpit" className="size-9 rounded-lg" />
-        <div className="text-base leading-tight font-semibold tracking-tight">
-          anpit intelligence
+        <div
+          className="anpit-wordmark text-base leading-tight font-semibold tracking-tight"
+          aria-label="anpit intelligence"
+        >
+          <span>a</span>
+          <span className="anpit-wordmark-rest">npit&nbsp;</span>
+          <span>i</span>
+          <span className="anpit-wordmark-rest">ntelligence</span>
         </div>
       </div>
 
@@ -349,7 +366,7 @@ export function AnpitRail() {
         <button
           type="button"
           onClick={() => setCanvasOpen(true)}
-          className="flex items-center justify-between rounded-lg border border-border bg-card p-3 text-left"
+          className="flex items-center justify-between rounded-xl border border-border bg-card px-3 py-2.5 text-left"
         >
           <span>
             <span className="block font-medium">Specs canvas</span>
@@ -361,21 +378,24 @@ export function AnpitRail() {
         </button>
       ) : null}
 
-      {me ? (
-        <button
-          type="button"
-          onClick={() => setVoiceOpen((open) => !open)}
-          aria-label="Talk to your bot"
-          className={`fixed right-6 bottom-24 z-50 flex size-12 items-center justify-center rounded-full text-white shadow-xl ${voiceOpen ? "bg-red-600" : "bg-emerald-600"}`}
-        >
-          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
-            <rect x="9" y="3" width="6" height="11" rx="3" />
-            <path d="M5 11a7 7 0 0 0 14 0M12 18v3" strokeLinecap="round" />
-          </svg>
-        </button>
-      ) : null}
+      <div className="mt-auto flex flex-col gap-2 pt-2">
+        {voiceOpen ? <VoiceCall person={me} onClose={() => setVoiceOpen(false)} /> : null}
+        {me ? (
+          <button
+            type="button"
+            onClick={() => setVoiceOpen((open) => !open)}
+            aria-label="Talk to your bot"
+            className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-[13px] font-medium text-white ${voiceOpen ? "bg-red-600" : "bg-emerald-600"}`}
+          >
+            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
+              <rect x="9" y="3" width="6" height="11" rx="3" />
+              <path d="M5 11a7 7 0 0 0 14 0M12 18v3" strokeLinecap="round" />
+            </svg>
+            {voiceOpen ? "End voice call" : "Talk to your bot"}
+          </button>
+        ) : null}
+      </div>
       {me ? <TodoPanel items={todo} /> : null}
-      {voiceOpen ? <VoiceCall person={me} onClose={() => setVoiceOpen(false)} /> : null}
       {canvasOpen ? <SpecsCanvas specs={specs} onClose={() => setCanvasOpen(false)} /> : null}
     </div>
   );

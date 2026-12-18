@@ -21,4 +21,22 @@ button[aria-label="Start voice input"] { display: none !important; }
 
 /* the to-do panel sits on the right, so the chat makes room for it */
 body.anpit-todo-open [data-slot="sidebar-wrapper"] { padding-right: 300px !important; box-sizing: border-box; }
-body.anpit-todo-open button[aria-label="Talk to your bot"] { right: 324px; }
+
+/* the page sidebar toggle sat on top of the logo row */
+.anpit-rail { scrollbar-width: thin; }
+
+/* the wordmark starts as "ai" and opens into "anpit intelligence"; hover replays it */
+.anpit-wordmark { display: inline-flex; white-space: nowrap; }
+.anpit-wordmark-rest {
+  display: inline-block;
+  overflow: hidden;
+  max-width: 0;
+  opacity: 0;
+  animation: anpit-expand 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s forwards;
+}
+.anpit-wordmark-rest:last-child { animation-delay: 1.25s; }
+.anpit-wordmark:hover .anpit-wordmark-rest { animation: none; max-width: 0; opacity: 0; }
+@keyframes anpit-expand {
+  from { max-width: 0; opacity: 0; letter-spacing: -0.2em; }
+  to { max-width: 9em; opacity: 1; letter-spacing: inherit; }
+}
