@@ -8,7 +8,7 @@ agent: claude-code
 branch: card/E3-framework-parts
 paths: [docs/12-framework-parts.md]
 depends_on: []
-updated: 2026-12-18T16:11
+updated: 2026-12-18T16:20
 ---
 The framework is plug and play, so each part needs a written contract and a list of tools that can fill it.
 Step 1 (fabijan): define every part in docs/12-framework-parts.md. Step 2 (josip): find the tools.
@@ -23,3 +23,4 @@ or the line "none found". Each row says whether the tool was only read about or 
 - 16:05 created and claimed by fabijan / claude-code for step 1 (define the parts)
 - 16:06 step 1 done: 13 parts defined, tool table seeded with 42 unchecked names. Handed to josip for step 2; josip claims by setting status: doing
 - 16:11 step 2 claimed by josip / claude-code: researching tools for all 13 parts
+- 16:20 table filled: 3+ candidates for all 13 parts, picks for demo vs pilot. 3 subagents now verifying the "no" rows and links
