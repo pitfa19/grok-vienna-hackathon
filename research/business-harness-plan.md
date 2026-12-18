@@ -1,3 +1,5 @@
+> Archived 16:2x: Josip's earlier proposal ("Pixel & Co"). The team build follows DEMO.md and board/. Kept for reference.
+
 # Build plan: business harness (Grok Build Hackathon Vienna, 2026-12-18)
 
 Companion to [IDEA.md](IDEA.md). Written 14:00. **Build ends 18:00.** Everything below is scoped to ~3.5 h.

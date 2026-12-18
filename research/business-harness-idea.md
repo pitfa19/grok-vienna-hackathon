@@ -1,3 +1,5 @@
+> Archived 16:2x: Josip's earlier proposal ("Pixel & Co"). The team build follows DEMO.md and board/. Kept for reference.
+
 # Idea: a business harness (working name TBD)
 
 > Proposal for discussion. Comment on the PR / ping in chat if it clashes with your idea.
