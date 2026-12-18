@@ -14,6 +14,8 @@ Agents have to tell their human when something changes. That includes a new assi
 
 The interaction we have in mind feels like WhatsApp and Grok combined. A director or a colleague pings an employee with a message, or a voice note, and that message is the assignment.
 
+The company second brain sits underneath, but directors and employees should not have to think about it. What they see is a plain to-do list with pings, replies and their own sign-off. @jans of Roma summed up the difference on 5 December 2026: "Investors want a company brain. Customers want a to-do list." ([post on X](https://x.com/jans/status/2129278480214876564))
+
 1. The director sends a message to an employee, by text or voice.
 2. The employee's parent agent receives it, adds the item to the employee's to-do list and notifies the employee.
 3. The employee replies, asks a question, or just does the work. The bot can prepare drafts or gather information in the meantime.
@@ -24,3 +26,5 @@ The director keeps control of who gets which task. The framework does not requir
 ## What gets logged
 
 Each of these steps happens inside a session, and sessions are logged. The logs exist so the audit can find broken processes and missing tools later ([06](06-session-audit-to-specs.md)). They are not there to measure how hard individual employees work.
+
+Logging also helps show who did what. "Getting a Grip" (Granitzer et al., October 2026) proposes running human and agent teams through typed, addressed messages and an append only record that shows who caused a change ([arXiv:2611.00689](https://arxiv.org/abs/2611.00689)). Our assignments, approvals and notifications fit that model: each one is a message with a sender, and the record shows which human approved the result.

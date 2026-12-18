@@ -2,6 +2,8 @@
 
 In this framework the agents are also the interface. A director or an employee does not learn a new application to hand out work or review a draft. They talk to their own bot, by message, by voice, or through an interface the bot generates for the task at hand.
 
+Whatever the channel, the interface should feel like WhatsApp plus Grok. The company second brain works under the hood, while the director or employee sees a plain to-do list with pings, replies and a human sign-off. @jans of Roma put it this way on 5 December 2026: "Investors want a company brain. Customers want a to-do list." ([post on X](https://x.com/jans/status/2129278480214876564))
+
 ## What the layer has to do
 
 - Take a message or voice note and turn it into an assignment for the right person's bot.
