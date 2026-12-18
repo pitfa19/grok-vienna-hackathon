@@ -19,6 +19,7 @@ from pathlib import Path
 
 import yaml
 from dotenv import load_dotenv
+from livekit import rtc
 from livekit.agents import Agent, AgentServer, AgentSession, JobContext, ToolError, cli, function_tool
 from livekit.plugins import mazed
 
@@ -194,6 +195,13 @@ async def entrypoint(ctx: JobContext):
                     tools=[assign_enquiry, team_status, pending_approvals, decide_approval]),
         room=ctx.room)
     event("bot:director", "message", "voice", "Director's voice assistant joined")
+    # Greet only once the director's microphone is live, otherwise the greeting plays into nothing.
+    participant = await ctx.wait_for_participant()
+    for _ in range(60):  # up to ~30 s
+        if any(pub.source == rtc.TrackSource.SOURCE_MICROPHONE for pub in participant.track_publications.values()):
+            break
+        await asyncio.sleep(0.5)
+    await asyncio.sleep(1.0)
     await session.generate_reply(instructions="Greet the director in one short sentence as Vera and ask what they need.")
 
     stop = asyncio.Event()
