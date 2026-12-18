@@ -16,3 +16,4 @@ The framework name is TBD, so the documents call it [Working Title] for now.
 | 10 | [Invitation to the organizer](10-invitation-to-organizer.md) | Our invitation to Imploa to implement the framework with us |
 | 11 | [Publication plan](11-publication-plan.md) | Blog post and X thread after the hackathon, arXiv preprint after the pilot |
 | 12 | [Framework parts](12-framework-parts.md) | Every part as a slot with a contract, and the tools that can fill each one |
+| 13 | [Market and tools](13-market-and-tools.md) | Companies, tools and papers around each part of the loop, what each is good for, and what to skip |

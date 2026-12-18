@@ -55,7 +55,7 @@ flowchart LR
 
 ## Documents
 
-The framework is described in eleven documents under [`docs/`](docs/README.md):
+The framework is described in thirteen documents under [`docs/`](docs/README.md):
 
 1. [Overview](docs/01-overview.md)
 2. [Person: human and agent](docs/02-person-human-and-agent.md)
@@ -68,3 +68,5 @@ The framework is described in eleven documents under [`docs/`](docs/README.md):
 9. [Demo specs](docs/09-demo-specs.md)
 10. [Invitation to the organizer](docs/10-invitation-to-organizer.md)
 11. [Publication plan](docs/11-publication-plan.md)
+12. [Framework parts](docs/12-framework-parts.md)
+13. [Market and tools](docs/13-market-and-tools.md)
