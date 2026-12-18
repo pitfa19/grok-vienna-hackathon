@@ -39,7 +39,7 @@ For every tool, record:
 | Part | Tool | Link | Connects by | Data hosted | Cost | Checked |
 |---|---|---|---|---|---|---|
 | 1 Person bot | Grok API, function calling (one loop per person) | https://docs.grok.com | API (OpenAI compatible; `api.x.ai` still answers, docs now say `api.grok.com`) | US (only US regional endpoint listed) | hackathon credits | tried (`grok-4.7` returns tool calls) |
-| 1 Person bot | Grok Bot | https://docs.grok.com/grok-bot/overview | product, not a platform: reached via Slack, Teams, X, voice; connectors + custom MCP tools; **no public developer API** | not stated | X subscription | read |
+| 1 Person bot | Grok Bot | https://docs.grok.com/grok-bot/teams-and-enterprises | no chat API/SDK. In: routine webhook (`POST` + Bearer key, returns 200 = started, no result), Bot email, Slack/Teams/Linear/GitHub triggers, schedules. Out: calls our own MCP server (Streamable HTTP, Bearer/OAuth) to read/write our files. Bots can message each other (product feature, no API) | cloud microVM per user; residency only by Enterprise commitment | included in Grok Build / Teams / Enterprise and X Premium+; hackathon credits | read |
 | 1 Person bot | Pi harness | https://github.com/badlogic/pi-mono | npm SDK + CLI (`pi-agent-core`) | self hosted | free (MIT) | read |
 | 1 Person bot | Letta (stateful agents, built-in approvals) | https://docs.letta.com | SDK, MCP, self-hosted server or Letta Cloud | self hosted or cloud (region unknown) | free (Apache 2.0) | read |
 | 1 Person bot | Claude Agent SDK / Claude Code headless | https://code.claude.com/docs/en/agent-sdk/overview | Python/TS SDK, `claude -p --output-format json`, MCP, hooks, subagents | US (Anthropic API) | per token | read |
@@ -116,7 +116,7 @@ For every tool, record:
 
 | Part | Demo today | Pilot (private data, EU) |
 |---|---|---|
-| 1 Person bot | Grok API tool loop, one per person (Grok Bot is a product with no developer API) | Same, or Pi / Letta self hosted |
+| 1 Person bot | Grok API tool loop, one per person | Grok Bot per employee: webhook in, our MCP server out (see open points); or Pi / Letta self hosted |
 | 2 Delegation | Task files + events | Add Slack or WhatsApp as the channel people already use |
 | 3 Voice | Percept-1 on LiveKit (EU region) | Same |
 | 4 Approval surface | Own dashboard cards | AG-UI/CopilotKit for richer gen UI; HumanLayer for approvals in Slack |
@@ -133,7 +133,14 @@ For every tool, record:
 ## Open points
 
 - Part 5: today's instance is a markdown folder. Google Drive has been proposed as the second brain for the pilot, and it is listed above as a candidate until someone checks how bots would read it and keep the private part private.
-- Part 1: xAI's own Grok Bot docs (docs.grok.com/grok-bot/overview) describe a product reached through Slack, Teams and X, with no developer API, so today's person bots use the Grok API directly. Ask xAI on site whether one bot per employee under one company account is possible.
+- Part 1, can Grok Bot be the person bot? Researched in xAI's docs (teams-and-enterprises, routine-triggers, mcp, logging-and-audit). **Mostly yes, without a chat API.**
+  - One bot per employee: yes. "Grok Bot gives each person on your team standing Bots"; each user gets their own Firecracker microVM (all of one user's bots share it). Bots are personal or shared (Team Bots); each member's chat stays private.
+  - Driving it from our code: only inbound. A routine webhook starts a run (fire and forget, 200 = started), plus email-in and Slack/Teams/Linear triggers. No API returns the bot's answer.
+  - Getting results back: the bot calls **our MCP server** as a tool (Streamable HTTP, Bearer or OAuth). So the loop is: our server POSTs the task to the bot's webhook, the bot works, the bot writes its result and its events back through our MCP tools into the vault. The vault stays the source of truth and the session log stays ours.
+  - Responsibility fit: admins control who has bots, which tools they may use and which actions need human approval (Enforce Auto-Review), SSO via SAML, audit log and per-tool-call Action Recording (Enterprise only).
+  - Bot to bot: "Bots can also message each other and share context", but only inside the product; our own delegation channel (part 2) stays the record.
+  - Gaps: no published EU region (residency by Enterprise commitment), limits of 50 routines per bot and 200 runs per hour, and whether a bot's Slack message can trigger another bot is not documented.
+  - Today's demo keeps the Grok API tool loop (no public URL or Grok Bot seats needed); Grok Bot + our MCP server is the pilot path.
 - EU hosting: many tools offer EU data residency only on enterprise plans (Slack Business+, ElevenLabs Enterprise, LiveKit Scale). Daytona (`target="eu"`), Langfuse EU cloud and the EU model providers in part 7 are the ones that offer it directly.
 - xAI docs moved from docs.x.ai to docs.grok.com; links here use the new host.
 - Parts 6 and 10 now have candidates (Cerbos, Permit.io, Oso; Lens, Strands Evals). For the demo both stay as code we write.
