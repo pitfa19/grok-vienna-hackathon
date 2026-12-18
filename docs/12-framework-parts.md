@@ -10,7 +10,7 @@ This document has two tables. The first defines the parts. The second lists the 
 |---|---|---|---|---|
 | 1 | Person bot | One parent agent per human. It acts only with that human's permissions, can start subagents, and reports to its human. | [02](02-person-human-and-agent.md) | Grok, one bot per file in `vault/brokerage/people/` |
 | 2 | Delegation channel | Carries a task from one person's bot to another person's bot with a named sender. Puts it on the owner's to-do list and notifies the owner about new, changed and finished tasks. | [03](03-responsibility-and-delegation.md) | Task files in `vault/brokerage/tasks/` plus events |
-| 3 | Voice interface | Turns speech into an assignment or a decision for the speaker's own bot, and speaks notifications back. | [05](05-interface-plugin.md) | Mazed Percept-1 over LiveKit (`voice/agent.py`) |
+| 3 | Voice interface | Turns speech into an assignment or a decision for the speaker's own bot, and speaks notifications back. | [05](05-interface-plugin.md) | Not in today's demo (dropped 16:21; the director assigns and approves by click in the dashboard). A working Percept-1 agent was tried in `voice/agent.py` |
 | 4 | Review and approval surface | Shows drafts, alternatives and open questions, by message or generated screen. Lets the human approve, edit or reject, so the approval is clearly theirs. | [05](05-interface-plugin.md) | Dashboard with "Needs you" cards (card B2) |
 | 5 | Second brain | Holds what the company knows. A bot takes its facts from here and can say where each fact came from. Keeps a private part and a shared part. | [04](04-company-second-brain.md) | Markdown folder `vault/brokerage/` |
 | 6 | Rules in code | Enforces permissions and hard constraints in deterministic code. Treats outside text as data that cannot choose tools, recipients or models. | [04](04-company-second-brain.md) | Contract rule that only `human:*` writes `approval_decided`, and checks inside each tool |
@@ -64,7 +64,7 @@ For every tool, record:
 | 5 Second brain | Nextcloud (EU self hosted files) | https://docs.nextcloud.com/server/latest/developer_manual/client_apis/WebDAV/basic.html | WebDAV, OCS API | self hosted (EU if you choose) | free (open source) | read |
 | 5 Second brain | Google Drive | https://developers.google.com/workspace/drive/api/guides/about-sdk | REST API, Workspace Events | Google; Workspace data regions (Europe) on Business Standard+ | not stated | read |
 | 5 Second brain | Notion (API + MCP) | https://developers.notion.com | REST API, JS SDK, hosted MCP `https://mcp.notion.com/mcp` | not stated (US by default) | MCP on all plans | read |
-| 6 Rules in code | Plain Python checks in each tool and the server | [`contracts/`](../contracts/README.md) | in process | self hosted | free | tried (approval rule in `voice/`) |
+| 6 Rules in code | Plain Python checks in each tool and the server | [`contracts/`](../contracts/README.md) | in process | self hosted | free | tried (only humans write `approval_decided`) |
 | 6 Rules in code | Cerbos | https://cerbos.dev/features-benefits-and-use-cases/agentic-authorization | self-hosted policy service, MCP integration, decisions logged with policy version | self hosted | free (open source) | read |
 | 6 Rules in code | Permit.io | https://docs.permit.io/permit-mcp-gateway/human-in-the-loop | SaaS control plane + self-hosted PDP; agent templates; human-in-the-loop gateway | self hosted PDP | free tier | read |
 | 6 Rules in code | Oso | https://www.osohq.com/docs | HTTP API + SDKs, Polar policies | Oso Cloud; Enterprise: on-prem or custom residency | free Developer plan, paid tiers | read |
@@ -118,7 +118,7 @@ For every tool, record:
 |---|---|---|
 | 1 Person bot | Grok API tool loop, one per person | Grok Bot per employee: webhook in, our MCP server out (see open points); or Pi / Letta self hosted |
 | 2 Delegation | Task files + events | Add Slack or WhatsApp as the channel people already use |
-| 3 Voice | Percept-1 on LiveKit (EU region) | Same |
+| 3 Voice | Not in the demo: clicks in the dashboard (Percept-1 agent tried and kept in `voice/`) | Percept-1 or Grok voice on top of the same approvals |
 | 4 Approval surface | Own dashboard cards | AG-UI/CopilotKit for richer gen UI; HumanLayer for approvals in Slack |
 | 5 Second brain | Markdown folder | Nextcloud or Google Drive with EU data region |
 | 6 Rules in code | Plain Python checks | Cerbos self hosted (every decision logged with policy version) |
