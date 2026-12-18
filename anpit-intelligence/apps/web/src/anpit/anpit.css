@@ -14,4 +14,4 @@ nav[aria-label="Thread breadcrumb"] li[aria-hidden] { display: none !important; 
 [aria-label="Thread details"] { display: none !important; }
 
 /* composer: no model picker; the engine is set per instance by the admin */
-button[aria-label="Attach files"] + div > button:not([aria-label*="voice" i]) { display: none !important; }
+[data-chat-provider-model-picker="true"] { display: none !important; }

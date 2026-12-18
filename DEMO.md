@@ -1,26 +1,41 @@
-# Demo: the whole loop, with the feedback loop as the star
+# Demo: what runs today
 
-Based on Fabijan's loop diagram (`docs/` on PR #1). The whitespace is box 6: **tools → gen UI**.
+State at 17:20 on 18 Dec 2026. Three browser windows, one per person. Each window is its own instance of
+anpit intelligence (the T3 Code fork in `anpit-intelligence/`), all three running on Fabijan's Mac mini.
+Sign-in links are not in this repo: ask Fabijan.
 
-> 16:2x: voice (Percept-1) dropped, we submit to Imploa. The director works in the dashboard; every approval is a click there.
-Today a human FDE watches a client struggle and writes a ticket. We automate that loop, with a human
-approving each step.
-
-## Story (synthetic real-estate brokerage, Fabijan's pilot case, no real data)
-
-| # | Box | What the judges see (≈ 2 min) |
+| Window | Person | What only this window has |
 |---|---|---|
-| 1 | Non-tech company → gen UI | Director in the dashboard: assigns the Split enquiry to Ana. Ana's bot puts it on her list and tells her. Dashboard shows the live feed. |
-| 2 | Work + logging | Ana's bot drafts a reply and finds alternatives. Ana approves it on a "Needs you" card. Every step lands in `events.jsonl`. |
-| 3 | Audit → specs | Audit agent (Grok) reads the log: "listing copy rewritten by hand 3× today". Writes `specs/spec-listing-copy.md`. Director approves it with one click. |
-| 4 | Software company | Factory picks up the approved spec, runs **Grok Build headless** on a branch, runs the eval, opens a PR. Feed shows Grok Build working. |
-| 5 | Output → tools | Director approves "ship". The tool appears in the dashboard; Ana uses it. |
-| 6 | **Feedback loop** | The tool throws on a listing with no price. The runner logs `tool_exception`. The audit turns it into a **spec delta + new eval case**. A "Needs you" card appears in the dashboard: the tool failed twice on listings without a price, here is the fix. Director clicks Approve. Grok Build patches, the eval goes green, v2 ships. Loop closed, human on every gate. |
+| 1 | Ivan, director and admin | the audit |
+| 2 | Ana, estate agent | |
+| 3 | Marko, estate agent | private notes on his listings |
 
-Closing line: invitation to Imploa (Fabijan's doc 10).
+The left rail in every window lists the team and the machine each bot runs on, read live from each instance.
 
-## Build
+## The story, as tested
+
+1. **Ivan types:** "Give the Novak enquiry to Ana." His bot sends the task to Ana's bot (7 s).
+2. **Ana's window:** the task arrives from Ivan. Her bot puts it on her to-do list, checks the listing feed
+   (sold, no price, wrong city and over budget are excluded) and tells her what it found.
+3. **On its own, Ana's bot asks Marko's bot** one question: does the garage belong to flat L104, and can the
+   owner sell in January? No buyer details go along.
+4. **Marko's window:** his bot answers from Marko's private notes and tells Marko it left out the price the
+   owner mentioned in confidence.
+5. **Ana types:** "Write the draft and tell Ivan." Her bot writes the draft and reports to Ivan's bot.
+6. **Ivan's window:** his bot reports that Ana's draft is ready.
+7. **Ivan types:** "Run an audit." His bot reads the other bots' chats and writes specs for missing tools
+   into `specs/` (four in the test, 30 s). The findings are about the process, not about people.
+
+Marko's window never shows the buyer's enquiry.
+
+## Not built
+
+- Approvals. The bot relays, the human answers and handles the work.
+- Building a tool from a spec. The specs stop at the admin's `specs/` folder.
+- Voice. The Percept-1 agent in `voice/` is not wired to the instances yet.
+- The specs canvas as a panel. Today the admin bot lists the specs in the chat.
+
+## Who does what
 
 Fabijan is the only one writing code. Frane, Lovro and Josip work on the demo, the video and the submission.
-The build plan is the open GitHub issue labelled `spec`. No internal cut-offs or freezes apply any more.
 The only fixed time is the organisers' deadline: submit before **18:00**.
