@@ -35,7 +35,7 @@ answer from the current repo, because the repo keeps changing until 18:00.
 
 **A. One line**
 
-> A small business's director talks to an AI assistant; every employee's bot does the work under its human's
+> In one shared workspace, every employee's AI bot does the work under its human's
 > approval, an audit agent turns repeated chores in the logs into specs, and Grok Build ships the tool back,
 > with a human approving every step.
 
@@ -43,15 +43,13 @@ answer from the current repo, because the repo keeps changing until 18:00.
 
 **Decided (frane, 16:18): C, Imploa: Beyond the Terminal.** The whole product is a shared workspace where a non-technical
 client and AI coding agents run work together without a terminal, which is exactly the challenge text, and
-Imploa is the partner our docs invite. Mazed Percept-1 is still used and mentioned (voice front door), so it
-helps the 1st-place score either way. Choose B (Mazed) instead only if the voice part is the strongest thing
-in the final video.
+Imploa is the partner our docs invite. Voice (Mazed Percept-1) was dropped from the demo at 16:2x.
 
 **C. What it does and how it works**
 
-> A director runs the office by voice through Vera, a Mazed Percept-1 agent: "give the Split enquiry to Ana"
-> becomes a task on Ana's list, and Ana's Grok bot drafts the reply. Nothing leaves the company and no tool
-> ships without a human approving it, and Vera asks for those approvals out loud. Every action by every human,
+> A director runs the office from one shared page: "give the Split enquiry to Ana" becomes a task on Ana's
+> list, and Ana's Grok bot drafts the reply. Nothing leaves the company and no tool ships without a human
+> approving it on a "Needs you" card. Every action by every human,
 > bot and tool lands in one event log. An audit agent (Grok) reads that log afterwards, finds processes that
 > keep breaking (for example listing copy rewritten by hand for three portals), and writes a spec. Once the
 > director approves the spec, Grok Build builds the tool headless, runs its eval cases and hands it back for
@@ -63,8 +61,7 @@ in the final video.
 > Built by a team of four with several coding agents working in one repo at once. They coordinated through
 > a card board in `board/`, where every agent belongs to one human, claims a card by pushing, stays inside its
 > paths, and pushes every change to main. That is the same accountability model as the product. The demo
-> uses a synthetic brokerage based on a real pilot candidate; no real client data. The LiveKit project is
-> hosted in the EU (Frankfurt).
+> uses a synthetic brokerage based on a real pilot candidate; no real client data.
 
 ## Grok Build answers: collect evidence here as we go
 
