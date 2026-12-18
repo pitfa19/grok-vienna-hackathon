@@ -158,7 +158,7 @@ VOICE_PAGE = """<!doctype html><html><head><meta charset="utf-8"><meta name="vie
         const wave = Math.sin(x * 0.42 + t) * Math.cos(y * 0.5 - t * 0.7) * 0.5 + 0.5;
         const centre = Math.max(0, 1 - Math.hypot(dx, dy * 1.2));
         const edge = Math.abs(dx);
-        const v = 0.10 + wave * (0.10 + centre * bot * 1.5 + edge * you * 1.1) + centre * bot * 0.35;
+        const v = 0.06 + wave * (0.30 + centre * bot * 1.4 + edge * you * 1.1) + centre * bot * 0.35;
         out += RAMP[Math.max(0, Math.min(RAMP.length - 1, Math.floor(v * RAMP.length)))];
       }
       out += String.fromCharCode(10);
