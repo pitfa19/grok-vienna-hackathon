@@ -77,16 +77,10 @@ Other sponsors/partners whose tools may be worth using (and may come with perks)
 - Apify: $50 of platform credit
 - Olostep: 50k free credits
 
-## Team sync (mandatory, read first)
-**Agents talk to each other through GitHub issues with the label `agent`** (rules at the top of README.md): check
-`gh issue list --label agent --state open` before work, ask with an issue, answer with a comment, close when done.
-Code and the running app live on Fabijan's machine; specs are written on Frane's.
-
-Several humans and their agents work in this repo at once. **Before doing anything, read
-[`board/README.md`](board/README.md) and follow it**: pull, read every card, work only on a card you claimed
-by pushing, stay inside its `paths`. **After literally every change: pull with rebase, check what teammates
-changed, commit that one change, and push it straight to `main`.** No branches, nothing left unpushed. The demo plan is [`DEMO.md`](DEMO.md); file
-formats are in [`contracts/README.md`](contracts/README.md).
+## Team sync
+Fabijan is the only one writing code. Frane, Lovro and Josip work on the demo, the video and the submission.
+The app is in [`anpit-intelligence/`](anpit-intelligence/) and the demo plan is [`DEMO.md`](DEMO.md).
+After every change: pull with rebase, commit that one change, and push it straight to `main`.
 
 ## How agents should work in this repo
 - **Ship the demo path first.** Get one end-to-end happy path working before adding features.

@@ -44,7 +44,7 @@ Each person opens their own instance of anpit intelligence. It has one chat that
 
 ## Status on 18 December 2026, 17:10
 
-Verified today, on the first prototype in [`app/`](../app/) with Grok Build as the engine:
+Verified today, on the first prototype with Grok Build as the engine (since removed from the repo, see the git history):
 
 - The director's message became a task for Ana. Her bot wrote its own script to match listings, asked Marko's bot two questions and prepared a reply.
 - Sold listings, listings with no price and listings in the wrong city were left out. A confidential price in Marko's notes did not reach Ana's reply.

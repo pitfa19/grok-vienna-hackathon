@@ -30,9 +30,8 @@ A director hands a buyer enquiry to an estate agent. Nobody opens a terminal, an
 | [`docs/`](docs/README.md) | Three short documents: the framework, the demo, the market and our invitation to Imploa |
 | [`seed/`](seed/) | Synthetic brokerage data: a listing feed, two buyer enquiries, private notes |
 | [`voice/`](voice/) | Voice agent on Mazed Percept-1 |
-| [`app/`](app/) | The first prototype from earlier today: one web page and a small rules service |
 
-The other folders hold the team's earlier plan, research and video material.
+[`video/`](video/) and [`research/`](research/) hold the video script and background notes. The first prototype and the team's first plan were removed on 18 December and are in the git history.
 
 ## Tools
 
