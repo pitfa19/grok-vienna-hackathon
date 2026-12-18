@@ -5,3 +5,10 @@ node_modules/
 .DS_Store
 .venv/
 __pycache__/
+
+# app/ rules service: runtime state, never committed
+workspaces/
+data/
+work/
+.bothome/
+.hq-token

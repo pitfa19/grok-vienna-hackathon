@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""hq: how a bot reaches other people's bots and its own human's to-do list.
+
+  ./hq assign <person> "<what to do>" [--file PATH]   hand a task to another person
+  ./hq ask <person> "<one question>"                  ask another person's bot, prints the answer
+  ./hq draft <task_id> <file>                         submit a draft for your human to review
+  ./hq tasks                                          list your human's tasks
+  ./hq people                                         list people you can reach
+"""
+import json, os, sys, urllib.request
+
+URL = os.environ.get("HQ_URL", "http://127.0.0.1:8000")
+TOKEN = os.environ.get("HQ_TOKEN", "")
+if not TOKEN:  # T3 threads take no per-thread environment, so the token sits next to this script
+    try:
+        TOKEN = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".hq-token")).read().strip()
+    except OSError:
+        pass
+
+
+def call(cmd, payload):
+    req = urllib.request.Request(
+        f"{URL}/hq/{cmd}", data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json", "X-HQ-Token": TOKEN})
+    try:
+        with urllib.request.urlopen(req, timeout=280) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        sys.exit(f"hq error: {e.read().decode()[:400]}")
+
+
+def main():
+    a = sys.argv[1:]
+    if not a or a[0] in ("-h", "--help"):
+        print(__doc__); return
+    cmd = a[0]
+    if cmd == "assign" and len(a) >= 3:
+        p = {"to": a[1], "text": a[2]}
+        if "--file" in a:
+            path = a[a.index("--file") + 1]
+            p["filename"] = os.path.basename(path)
+            p["content"] = open(path, encoding="utf-8").read()
+        out = call("assign", p)
+    elif cmd == "ask" and len(a) >= 3:
+        out = call("ask", {"to": a[1], "question": a[2]})
+    elif cmd == "draft" and len(a) >= 3:
+        out = call("draft", {"task": a[1], "content": open(a[2], encoding="utf-8").read()})
+    elif cmd in ("tasks", "people"):
+        out = call(cmd, {})
+    else:
+        sys.exit(__doc__)
+    print(out.get("text") or json.dumps(out, indent=1, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
