@@ -15,3 +15,4 @@ The framework name is TBD, so the documents call it [Working Title] for now.
 | 09 | [Demo specs](09-demo-specs.md) | Requirements, data rules and pass or fail gates, written before choosing tools |
 | 10 | [Invitation to the organizer](10-invitation-to-organizer.md) | Our invitation to Imploa to implement the framework with us |
 | 11 | [Publication plan](11-publication-plan.md) | Blog post and X thread after the hackathon, arXiv preprint after the pilot |
+| 12 | [Framework parts](12-framework-parts.md) | Every part as a slot with a contract, and the tools that can fill each one |
