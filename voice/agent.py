@@ -118,13 +118,19 @@ async def pending_approvals() -> str:
 
 
 @function_tool
-async def decide_approval(approval_id: str, approve: bool) -> str:
+async def decide_approval(approve: bool, approval_id: str = "") -> str:
     """Record the director's spoken decision on a pending item. Only call this after the director clearly said yes or no.
 
     Args:
-        approval_id: the id of the pending item, e.g. "appr-007"
         approve: true if the director approved, false if they rejected
+        approval_id: id of the pending item as given by pending_approvals or your announcement.
+            Leave empty to decide the most recently announced pending item. Never guess an id.
     """
+    if not approval_id:
+        pending = [p for p in (VAULT / "approvals").glob("*.md") if read_note(p)[0].get("status") == "pending"]
+        if not pending:
+            raise ToolError("Nothing is pending.")
+        approval_id = max(pending, key=lambda p: p.stat().st_mtime).stem
     path = VAULT / "approvals" / f"{approval_id}.md"
     if not path.exists():
         raise ToolError(f"No pending item called {approval_id}.")
@@ -205,7 +211,10 @@ async def entrypoint(ctx: JobContext):
     await session.generate_reply(instructions="Greet the director in one short sentence as Vera and ask what they need.")
 
     stop = asyncio.Event()
-    ctx.add_shutdown_callback(lambda: stop.set())
+    async def _stop():
+        stop.set()
+
+    ctx.add_shutdown_callback(_stop)
     await watch_approvals(session, stop)
 
 
