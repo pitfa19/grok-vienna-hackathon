@@ -1,0 +1,192 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  h3 { font: 600 15px var(--font-sans); margin: 0 0 4px; }
+  h3 span { display:inline-block; min-width: 22px; height: 22px; line-height: 22px; text-align:center; border-radius: 6px; background: var(--foreground); color: var(--background); font-size: 12px; margin-right: 8px; }
+  p.sub { margin: 0 0 12px; color: var(--muted-foreground); font-size: 13px; }
+  section + section { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--border); }
+  svg { width: 100%; height: auto; display: block; font-family: var(--font-sans); }
+  .life { stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .human { fill: var(--secondary); stroke: var(--border); }
+  .botb { fill: var(--card); stroke: var(--chart-1); stroke-width: 1.5; }
+  .head { font-size: 11px; fill: var(--foreground); text-anchor: middle; }
+  .head.b { font-weight: 600; }
+  .arr { stroke: var(--foreground); stroke-width: 1.6; fill: none; marker-end: url(#a); }
+  .arr.voice { stroke: var(--chart-2); marker-end: url(#av); }
+  .num { fill: var(--foreground); }
+  .numt { fill: var(--background); font-size: 10.5px; font-weight: 700; text-anchor: middle; }
+  .t { font-size: 12px; fill: var(--foreground); }
+  .m { font-size: 11px; fill: var(--muted-foreground); }
+  .box { fill: var(--card); stroke: var(--border); stroke-width: 1.2; }
+  .bt { font-size: 13px; font-weight: 600; fill: var(--foreground); }
+
+  /* B: app wireframe */
+  .app { display: grid; grid-template-columns: 190px minmax(0,1fr); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; font-size: 12.5px; }
+  @media (max-width: 520px) { .app { grid-template-columns: 1fr; } }
+  .rail { background: var(--secondary); padding: 14px 12px; border-right: 1px solid var(--border); }
+  .who { display: flex; gap: 9px; align-items: center; margin-bottom: 16px; }
+  .av { width: 30px; height: 30px; border-radius: 50%; background: var(--chart-1); color: var(--background); display: grid; place-items: center; font-weight: 700; }
+  .who small, .td small, .lbl small { display: block; color: var(--muted-foreground); font-size: 11px; font-weight: 400; }
+  .lbl { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground); margin: 12px 0 6px; font-weight: 600; }
+  .td { display: flex; gap: 7px; align-items: flex-start; padding: 5px 0; }
+  .ck { flex: none; width: 12px; height: 12px; border: 1.5px solid var(--muted-foreground); border-radius: 3px; margin-top: 2px; }
+  .ck.on { background: var(--success); border-color: var(--success); }
+  .adm { border: 1px dashed var(--border); border-radius: 8px; padding: 2px 8px 6px; margin-top: 12px; }
+  .chat { padding: 14px; display: flex; flex-direction: column; gap: 8px; background: var(--card); }
+  .tcard { border: 1px solid var(--chart-1); border-left-width: 4px; border-radius: 8px; padding: 8px 10px; max-width: 78%; }
+  .tcard small { display: block; font-size: 10px; letter-spacing: .06em; color: var(--chart-1); font-weight: 700; }
+  .b { padding: 7px 10px; border-radius: 11px; max-width: 78%; }
+  .b.bot { background: var(--secondary); align-self: flex-start; }
+  .b.me { background: var(--foreground); color: var(--background); align-self: flex-end; }
+  .comp { margin-top: 6px; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; color: var(--muted-foreground); }
+  .mic { color: var(--chart-2); font-weight: 600; }
+  .notes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 10px; font-size: 12px; color: var(--muted-foreground); }
+  @media (max-width: 520px) { .notes { grid-template-columns: 1fr; } }
+  .notes b { color: var(--foreground); display: block; }
+
+  /* C: architecture */
+  .inst { display: grid; grid-template-columns: minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr); align-items: stretch; }
+  .ic { border: 1.5px solid var(--chart-1); border-radius: var(--radius); padding: 10px 12px; background: var(--card); font-size: 12.5px; }
+  .ic b { display: block; font-size: 13px; }
+  .ic small { color: var(--muted-foreground); display: block; }
+  .ic ul { margin: 8px 0 0; padding-left: 16px; color: var(--muted-foreground); font-size: 12px; }
+  .ic .tag { display: inline-block; margin-top: 8px; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--warning); color: var(--warning); }
+  .lk { display: grid; place-items: center; text-align: center; font-size: 10.5px; color: var(--muted-foreground); line-height: 1.2; }
+  .lk i { font-style: normal; font-size: 17px; color: var(--foreground); display: block; }
+  .bar { margin: 10px 0; border: 1px dashed var(--border); border-radius: var(--radius); padding: 8px 12px; font-size: 12.5px; text-align: center; }
+  .plug { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  @media (max-width: 520px) { .plug, .inst { grid-template-columns: 1fr; } .lk { padding: 4px; } }
+  .pc { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; background: var(--card); font-size: 12px; color: var(--muted-foreground); }
+  .pc .k { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; }
+  .pc b { display: block; color: var(--foreground); font-size: 13px; margin: 2px 0; }
+</style>
+</head>
+<body>
+
+<section>
+<h3><span>A</span>Use case: the director hands an enquiry to Ana</h3>
+<p class="sub">Each person talks only to their own bot. Bots message each other. Nobody approves anything: the bot relays, the person handles it.</p>
+<svg viewBox="0 0 720 540" role="img" aria-label="Sequence of one assigned enquiry">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--foreground)"/></marker>
+    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--chart-2)"/></marker>
+  </defs>
+  <line class="life" x1="44" y1="44" x2="44" y2="530"/><line class="life" x1="132" y1="44" x2="132" y2="530"/>
+  <line class="life" x1="220" y1="44" x2="220" y2="530"/><line class="life" x1="308" y1="44" x2="308" y2="530"/>
+  <line class="life" x1="396" y1="44" x2="396" y2="530"/>
+
+  <rect class="human" x="4" y="6" width="80" height="38" rx="6"/><text class="head b" x="44" y="22">Ivan</text><text class="head" x="44" y="36">director</text>
+  <rect class="botb" x="92" y="6" width="80" height="38" rx="6"/><text class="head b" x="132" y="22">Ivan's</text><text class="head" x="132" y="36">bot</text>
+  <rect class="botb" x="180" y="6" width="80" height="38" rx="6"/><text class="head b" x="220" y="22">Ana's</text><text class="head" x="220" y="36">bot</text>
+  <rect class="human" x="268" y="6" width="80" height="38" rx="6"/><text class="head b" x="308" y="22">Ana</text><text class="head" x="308" y="36">estate agent</text>
+  <rect class="botb" x="356" y="6" width="80" height="38" rx="6"/><text class="head b" x="396" y="22">Marko's</text><text class="head" x="396" y="36">bot</text>
+
+  <line class="arr voice" x1="44" y1="78" x2="130" y2="78"/>
+  <circle class="num" cx="462" cy="78" r="9"/><text class="numt" x="462" y="82">1</text>
+  <text class="t" x="480" y="76">Ivan says it out loud: "Give the</text><text class="t" x="480" y="91">Novak enquiry to Ana."</text>
+
+  <line class="arr" x1="132" y1="124" x2="218" y2="124"/>
+  <circle class="num" cx="462" cy="124" r="9"/><text class="numt" x="462" y="128">2</text>
+  <text class="t" x="480" y="122">Ivan's bot messages Ana's bot:</text><text class="m" x="480" y="137">[TASK from Ivan] with the enquiry.</text>
+
+  <line class="arr" x1="220" y1="170" x2="306" y2="170"/>
+  <circle class="num" cx="462" cy="170" r="9"/><text class="numt" x="462" y="174">3</text>
+  <text class="t" x="480" y="168">Ana sees a task card in her chat.</text><text class="m" x="480" y="183">It is also on her to-do list.</text>
+
+  <line class="arr voice" x1="308" y1="216" x2="222" y2="216"/>
+  <circle class="num" cx="462" cy="216" r="9"/><text class="numt" x="462" y="220">4</text>
+  <text class="t" x="480" y="214">Ana: "Ask Marko if the garage</text><text class="t" x="480" y="229">comes with the flat."</text>
+
+  <line class="arr" x1="220" y1="262" x2="394" y2="262"/>
+  <circle class="num" cx="462" cy="262" r="9"/><text class="numt" x="462" y="266">5</text>
+  <text class="t" x="480" y="260">One question about one listing.</text><text class="m" x="480" y="275">No buyer details travel with it.</text>
+
+  <line class="arr" x1="396" y1="308" x2="222" y2="308"/>
+  <circle class="num" cx="462" cy="308" r="9"/><text class="numt" x="462" y="312">6</text>
+  <text class="t" x="480" y="306">Marko's bot answers from Marko's</text><text class="t" x="480" y="321">own notes and tells Marko.</text>
+
+  <line class="arr" x1="220" y1="354" x2="306" y2="354"/>
+  <circle class="num" cx="462" cy="354" r="9"/><text class="numt" x="462" y="358">7</text>
+  <text class="t" x="480" y="352">Ana gets the answer and handles</text><text class="t" x="480" y="367">the buyer herself.</text>
+
+  <line class="arr voice" x1="308" y1="400" x2="222" y2="400"/>
+  <circle class="num" cx="462" cy="400" r="9"/><text class="numt" x="462" y="404">8</text>
+  <text class="t" x="480" y="404">Ana: "Done, tell Ivan."</text>
+
+  <line class="arr" x1="220" y1="446" x2="134" y2="446"/>
+  <circle class="num" cx="462" cy="446" r="9"/><text class="numt" x="462" y="450">9</text>
+  <text class="t" x="480" y="444">Ana's bot messages Ivan's bot:</text><text class="m" x="480" y="459">[DONE from Ana]. Her to-do is ticked.</text>
+
+  <line class="arr" x1="132" y1="492" x2="46" y2="492"/>
+  <circle class="num" cx="462" cy="492" r="9"/><text class="numt" x="462" y="496">10</text>
+  <text class="t" x="480" y="496">Ivan hears: "Ana handled Novak."</text>
+</svg>
+<p class="sub" style="margin:8px 0 0"><span style="color:var(--chart-2);font-weight:600">Green arrows</span> are a person speaking or typing. Black arrows are bots.</p>
+</section>
+
+<section>
+<h3><span>B</span>What one person sees</h3>
+<p class="sub">Ana's instance of anpit intelligence. One chat that never ends, no sessions, no coding controls.</p>
+<div class="app">
+  <div class="rail">
+    <div class="who"><div class="av">A</div><div><b>Ana's bot</b><small>Estate agent</small></div></div>
+    <div class="lbl">To-do</div>
+    <div class="td"><span class="ck"></span><div>Reply to the Novak enquiry<small>from Ivan</small></div></div>
+    <div class="td"><span class="ck on"></span><div>Send photos of L101<small>from Ivan</small></div></div>
+    <div class="adm"><div class="lbl">Specs <small style="text-transform:none;letter-spacing:0">Ivan's instance only</small></div>
+      <div class="td"><div>Shared listing matcher</div></div></div>
+  </div>
+  <div class="chat">
+    <div class="tcard"><small>TASK FROM IVAN</small><b>Reply to the Novak enquiry</b></div>
+    <div class="b bot">Ivan gave you the Novak enquiry. It is on your to-do list. The buyer asks about L104.</div>
+    <div class="b me">Ask Marko if the garage comes with the flat.</div>
+    <div class="b bot">Marko's bot says yes: garage space no. 7 belongs to the flat.</div>
+    <div class="comp"><span>Talk or type…</span><span class="mic">● Percept-1 voice</span></div>
+  </div>
+</div>
+<div class="notes">
+  <div><b>Slim rail</b>Bot name and to-do list replace the thread list.</div>
+  <div><b>Task card</b>A message from another bot is drawn as a card from its sender.</div>
+  <div><b>Voice</b>Percept-1 replaces the dictation button.</div>
+</div>
+</section>
+
+<section>
+<h3><span>C</span>How it is put together</h3>
+<p class="sub">Three instances of the same app. For the demo all run on one machine, and each can move to its own device over ssh.</p>
+<div class="inst">
+  <div class="ic"><b>Ivan</b><small>Director</small><ul><li>one endless chat</li><li>own folder and to-do</li></ul><span class="tag">admin: specs canvas</span></div>
+  <div class="lk"><div><i>⇄</i>message</div></div>
+  <div class="ic"><b>Ana</b><small>Estate agent</small><ul><li>one endless chat</li><li>own folder and to-do</li></ul></div>
+  <div class="lk"><div><i>⇄</i>message</div></div>
+  <div class="ic"><b>Marko</b><small>Estate agent</small><ul><li>one endless chat</li><li>own folder and to-do</li></ul></div>
+</div>
+<div class="bar">Bots reach each other through T3's own thread messaging. The app shows those messages as tasks.</div>
+<div class="plug">
+  <div class="pc"><div class="k">App</div><b>anpit intelligence</b>A fork of T3 Code with the coding UI hidden.</div>
+  <div class="pc"><div class="k">Agent engine, a setting</div><b>Claude</b>Grok Build, Codex, Gemini or a local model plug in the same way.</div>
+  <div class="pc"><div class="k">Voice</div><b>Mazed Percept-1</b>The main way in, in place of dictation.</div>
+</div>
+</section>
+
+<section>
+<h3><span>D</span>The loop that makes new tools</h3>
+<p class="sub">The framework's main claim: daily work turns into specs, and specs turn into tools.</p>
+<svg viewBox="0 0 720 222" role="img" aria-label="Loop from work to tools"><defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--foreground)"/></marker></defs>
+  <rect class="box" x="20" y="8" width="200" height="72" rx="10"/><text class="bt" x="36" y="36">1 · Work</text><text class="m" x="36" y="56">People talk to their own bot</text>
+  <rect class="box" x="260" y="8" width="200" height="72" rx="10"/><text class="bt" x="276" y="36">2 · Sessions</text><text class="m" x="276" y="56">Every chat is kept</text>
+  <rect class="box" x="500" y="8" width="200" height="72" rx="10"/><text class="bt" x="516" y="36">3 · Audit</text><text class="m" x="516" y="56">Finds work redone by hand</text>
+  <rect class="box" x="500" y="142" width="200" height="72" rx="10"/><text class="bt" x="516" y="170">4 · Spec</text><text class="m" x="516" y="190">On the director's canvas</text>
+  <rect class="box" x="260" y="142" width="200" height="72" rx="10"/><text class="bt" x="276" y="170">5 · Build</text><text class="m" x="276" y="190">Software company makes the tool</text>
+  <rect class="box" x="20" y="142" width="200" height="72" rx="10"/><text class="bt" x="36" y="170">6 · Tool</text><text class="m" x="36" y="190">Every bot can use it</text>
+  <line class="arr" x1="220" y1="44" x2="258" y2="44"/><line class="arr" x1="460" y1="44" x2="498" y2="44"/>
+  <line class="arr" x1="600" y1="80" x2="600" y2="140"/>
+  <line class="arr" x1="500" y1="178" x2="462" y2="178"/><line class="arr" x1="260" y1="178" x2="222" y2="178"/>
+  <line class="arr" x1="120" y1="142" x2="120" y2="82"/>
+</svg>
+</section>
+
+</body>
+</html>
